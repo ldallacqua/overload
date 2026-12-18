@@ -1,5 +1,5 @@
-import { Info } from 'lucide-react'
-import { useMemo } from 'react'
+import { CircleCheck, Info } from 'lucide-react'
+import { useEffect, useEffectEvent, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ExerciseInfoDialog } from '@/components/exercise-info-dialog'
 import { PrescriptionText } from '@/components/prescription-text'
@@ -24,10 +24,18 @@ interface ExerciseLoggerProps {
   sets: readonly SetRecord[]
   /** Called after a new set is logged, to start the rest timer. */
   onSetLogged: (restSec: number) => void
+  /** Called when the last missing set gets logged, to move on to the next exercise. */
+  onComplete?: () => void
 }
 
 /** Card to log every set of one exercise, with last result and suggestion. */
-export function ExerciseLogger({ sessionId, prescription, sets, onSetLogged }: ExerciseLoggerProps) {
+export function ExerciseLogger({
+  sessionId,
+  prescription,
+  sets,
+  onSetLogged,
+  onComplete,
+}: ExerciseLoggerProps) {
   const { t, i18n } = useTranslation()
   const { exerciseId } = prescription
   const exercise = getExercise(exerciseId)
@@ -40,17 +48,21 @@ export function ExerciseLogger({ sessionId, prescription, sets, onSetLogged }: E
   const byIndex = new Map(sets.map((set) => [set.setIndex, set]))
   const complete = sets.length >= prescription.sets
 
-  const defaultsFor = (index: number) => {
-    // Follow the load of the previous logged set, so a change on set 1 carries over.
-    let weightKg = suggestion.weightKg
+  // Fire only when the card turns complete while open, not when it mounts complete.
+  const wasComplete = useRef(complete)
+  const completed = useEffectEvent(() => onComplete?.())
+  useEffect(() => {
+    if (complete && !wasComplete.current) completed()
+    wasComplete.current = complete
+  }, [complete])
+
+  /** Planned load: the previous logged set's load (a change on set 1 carries over), else the suggestion. */
+  const plannedWeight = (index: number) => {
     for (let i = index - 1; i >= 0; i--) {
       const previous = byIndex.get(i)
-      if (previous?.weightKg !== undefined) {
-        weightKg = previous.weightKg
-        break
-      }
+      if (previous?.weightKg !== undefined) return previous.weightKg
     }
-    return { weightKg, value: suggestion.goal }
+    return suggestion.weightKg
   }
 
   const save = async (setIndex: number, values: PerformedSet) => {
@@ -59,16 +71,26 @@ export function ExerciseLogger({ sessionId, prescription, sets, onSetLogged }: E
     if (isNew) onSetLogged(prescription.restSec)
   }
 
+  const name = exerciseName(t, exerciseId)
+
   return (
-    <Card size="sm" className={cn(complete && 'ring-primary/50')}>
+    <Card
+      size="sm"
+      className={cn('motion-safe:transition-shadow motion-safe:duration-300', complete && 'ring-primary/50')}
+    >
       <CardHeader>
         <CardTitle className="text-base">
           <ExerciseInfoDialog
             exerciseId={exerciseId}
             trigger={
-              <button type="button" className="flex items-center gap-1.5 text-left">
-                {exerciseName(t, exerciseId)}
-                <Info className="size-4 shrink-0 text-muted-foreground" aria-label={t('session.howTo')} />
+              // The whole title opens the how-to, so the target is 44 px tall, not just the icon.
+              <button
+                type="button"
+                aria-label={`${name}: ${t('session.howTo')}`}
+                className="-my-2.5 flex min-h-11 w-full items-center gap-1.5 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-60 motion-safe:transition-opacity"
+              >
+                {name}
+                <Info className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               </button>
             }
           />
@@ -78,29 +100,49 @@ export function ExerciseLogger({ sessionId, prescription, sets, onSetLogged }: E
         </CardDescription>
         <CardAction>
           <Badge variant={complete ? 'default' : 'secondary'} className="tabular-nums">
+            {complete && <CircleCheck aria-hidden />}
             {sets.length}/{prescription.sets}
           </Badge>
         </CardAction>
       </CardHeader>
       <CardContent className="space-y-3">
-        <div className="space-y-1 rounded-lg bg-muted/60 p-3">
-          <p className="text-muted-foreground">
-            {t('session.lastTime')}:{' '}
-            <span className="text-foreground tabular-nums">
-              {last ? formatSets(exercise.kind, last.sets, i18n.language) : t('session.noHistory')}
-            </span>
-          </p>
-          {last !== undefined && <SuggestionText kind={exercise.kind} suggestion={suggestion} />}
-        </div>
+        {last !== undefined && (
+          <div className="space-y-1 rounded-lg bg-muted/60 p-3">
+            {last && (
+              <p className="text-muted-foreground">
+                {t('session.lastTime')}:{' '}
+                <span className="text-foreground tabular-nums">
+                  {formatSets(exercise.kind, last.sets, i18n.language)}
+                </span>
+              </p>
+            )}
+            <SuggestionText kind={exercise.kind} suggestion={suggestion} />
+          </div>
+        )}
         <div className="space-y-1">
+          <div className="flex items-center gap-2 px-1 text-xs text-muted-foreground" aria-hidden>
+            <span className="w-6" />
+            {exercise.kind === 'weighted' && (
+              <>
+                <span className="flex-1 text-center">{t('common.kg')}</span>
+                <span className="invisible">×</span>
+              </>
+            )}
+            {/* The goal sits in the header, not in the inputs, so an empty field never looks filled. */}
+            <span className="flex-1 text-center">
+              {exercise.kind === 'timed' ? t('session.seconds') : t('session.reps')} ·{' '}
+              {t('session.goal', { goal: suggestion.goal })}
+            </span>
+            <span className="w-11" />
+          </div>
           {Array.from({ length: prescription.sets }, (_, index) => (
             <SetRow
               key={index}
-              label={exerciseName(t, exerciseId)}
+              label={name}
               index={index}
               kind={exercise.kind}
               logged={byIndex.get(index)}
-              defaults={defaultsFor(index)}
+              weightKg={plannedWeight(index)}
               onSave={(values) => save(index, values)}
               onRemove={() => removeSet(sessionId, exerciseId, index)}
             />

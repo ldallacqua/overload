@@ -152,3 +152,8 @@ Pushes to `main` deploy to GitHub Pages: **https://ldallacqua.github.io/overload
 - The service worker only runs in production builds — test offline/install with `npm run build && npm run preview`.
 - New app versions are activated only when the user taps "Update", so a workout is never interrupted.
 - TypeScript is v7 (native compiler); `tsc -b` type-checks app, tests and config files.
+- shadcn "nova" controls default to 28–36 px. Size every touch target explicitly: `className="h-11"` or
+  `size-11` (see rule 6). The generated dialog close button is too small: use `showCloseButton={false}` and
+  your own 44 px `DialogClose`.
+- Motion: put animations behind `motion-safe:`; motion tokens and the global "reduce motion" rule live in
+  [src/index.css](src/index.css). Buttons get pressed feedback from there, not per component.

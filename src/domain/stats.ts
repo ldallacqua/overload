@@ -24,3 +24,20 @@ export function sessionMetric(kind: ExerciseKind, sets: readonly PerformedSet[])
 export function totalVolumeKg(sets: readonly PerformedSet[]): number {
   return sets.reduce((sum, set) => sum + (set.weightKg ?? 0) * (set.reps ?? 0), 0)
 }
+
+/**
+ * Logged and prescribed set counts for a workout. Logged sets beyond an exercise's
+ * prescribed count (possible after a program change) don't count.
+ */
+export function countSets(
+  exercises: readonly { exerciseId: string; sets: number }[],
+  logged: readonly { exerciseId: string; setIndex: number }[],
+): { done: number; total: number } {
+  let done = 0
+  let total = 0
+  for (const item of exercises) {
+    total += item.sets
+    done += logged.filter((set) => set.exerciseId === item.exerciseId && set.setIndex < item.sets).length
+  }
+  return { done, total }
+}

@@ -13,7 +13,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <ThemeProvider>
       {children}
       <ReloadPrompt />
-      <Toaster position="top-center" richColors closeButton />
+      <Toaster position="top-center" richColors />
     </ThemeProvider>
   )
 }

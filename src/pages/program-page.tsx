@@ -53,6 +53,7 @@ export function ProgramPage() {
           program={program}
           workout={workout}
           eyebrow={daysOf(workout.id)}
+          startVariant="outline"
           activeSession={activeSession}
         />
       ))}

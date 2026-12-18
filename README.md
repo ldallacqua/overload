@@ -10,10 +10,11 @@ and tells you when to increase the load. Data stays on your device. Available in
 ## Features
 
 - **Today screen** — the scheduled workout for today, a weekly overview and quick access to any other workout.
-- **Workout logging** — load × reps (or seconds) per set, pre-filled with the suggested values; one tap to log.
+- **Workout logging** — load × reps (or seconds) per set: the suggested load is pre-filled, you enter the reps you
+  did. When an exercise is done, the next one scrolls into view.
 - **Load progression** — after each session the app suggests increasing, keeping or lowering the load
   ([double progression](docs/domain.md#load-progression-double-progression)).
-- **Rest timer** — starts automatically after each set; vibrates when it ends (where supported).
+- **Rest timer** — a compact bar that starts after each set; vibrates when it ends (where supported).
 - **Progress** — history per exercise with a chart, total workouts, weekly adherence.
 - **Exercise how-to** — short cues on how to perform every exercise safely.
 - **First program** — _Beginner Full Body · 3×/week_ (Mon/Wed/Fri) for people starting from a sedentary

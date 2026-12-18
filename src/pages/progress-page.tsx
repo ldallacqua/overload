@@ -40,9 +40,13 @@ export function ProgressPage() {
       )}
 
       <Tabs defaultValue="exercises">
-        <TabsList className="w-full">
-          <TabsTrigger value="exercises">{t('progress.exercises')}</TabsTrigger>
-          <TabsTrigger value="history">{t('progress.history')}</TabsTrigger>
+        <TabsList className="w-full group-data-horizontal/tabs:h-auto">
+          <TabsTrigger value="exercises" className="h-11">
+            {t('progress.exercises')}
+          </TabsTrigger>
+          <TabsTrigger value="history" className="h-11">
+            {t('progress.history')}
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="exercises">
@@ -59,7 +63,7 @@ export function ProgressPage() {
               <li key={session.id}>
                 <Link
                   to={`/session/${session.id}`}
-                  className="flex items-center gap-3 px-4 py-3 hover:bg-muted"
+                  className="flex items-center gap-3 px-4 py-3 hover:bg-muted active:bg-muted motion-safe:transition-colors"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{workoutText(t, session.programId, session.workoutId)}</p>
@@ -110,7 +114,10 @@ function ExerciseProgressRow({ exerciseId }: { exerciseId: ExerciseId }) {
 
   return (
     <li>
-      <Link to={`/exercise/${exerciseId}`} className="flex items-center gap-3 px-4 py-3 hover:bg-muted">
+      <Link
+        to={`/exercise/${exerciseId}`}
+        className="flex items-center gap-3 px-4 py-3 hover:bg-muted active:bg-muted motion-safe:transition-colors"
+      >
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{exerciseName(t, exerciseId)}</p>
           <p className="truncate text-sm text-muted-foreground tabular-nums">

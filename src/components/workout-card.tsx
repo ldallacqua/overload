@@ -28,10 +28,22 @@ interface WorkoutCardProps {
   /** Footer content. Defaults to the start/resume button. */
   footer?: ReactNode
   activeSession: SessionRecord | null | undefined
+  /** Style of the default start button: primary only for the one main action on a screen. */
+  startVariant?: StartVariant
 }
 
+type StartVariant = 'default' | 'outline'
+
 /** Summary of a workout: name, focus, exercises and a start button. */
-export function WorkoutCard({ program, workout, eyebrow, badge, footer, activeSession }: WorkoutCardProps) {
+export function WorkoutCard({
+  program,
+  workout,
+  eyebrow,
+  badge,
+  footer,
+  activeSession,
+  startVariant,
+}: WorkoutCardProps) {
   const { t } = useTranslation()
   const totalSets = workout.exercises.reduce((sum, item) => sum + item.sets, 0)
 
@@ -53,7 +65,7 @@ export function WorkoutCard({ program, workout, eyebrow, badge, footer, activeSe
             <li key={item.exerciseId}>
               <Link
                 to={`/exercise/${item.exerciseId}`}
-                className="flex items-center gap-2 rounded-md px-2 py-2.5 hover:bg-muted"
+                className="flex items-center gap-2 rounded-md px-2 py-2.5 hover:bg-muted active:bg-muted motion-safe:transition-colors"
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{exerciseName(t, item.exerciseId)}</p>
@@ -68,7 +80,14 @@ export function WorkoutCard({ program, workout, eyebrow, badge, footer, activeSe
         </ul>
       </CardContent>
       <CardFooter className="border-t py-4">
-        {footer ?? <StartWorkoutButton program={program} workout={workout} activeSession={activeSession} />}
+        {footer ?? (
+          <StartWorkoutButton
+            program={program}
+            workout={workout}
+            activeSession={activeSession}
+            variant={startVariant}
+          />
+        )}
       </CardFooter>
     </Card>
   )
@@ -80,11 +99,13 @@ export function StartWorkoutButton({
   workout,
   activeSession,
   label,
+  variant = 'default',
 }: {
   program: AnyProgram
   workout: AnyWorkout
   activeSession: SessionRecord | null | undefined
   label?: ReactNode
+  variant?: StartVariant
 }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -97,7 +118,13 @@ export function StartWorkoutButton({
   }
 
   return (
-    <Button size="lg" className="h-12 w-full text-base" disabled={blocked} onClick={() => void onClick()}>
+    <Button
+      size="lg"
+      variant={variant}
+      className="h-12 w-full text-base"
+      disabled={blocked}
+      onClick={() => void onClick()}
+    >
       <Play className="size-4" aria-hidden />
       {isActive ? t('today.inProgressTitle') : (label ?? t('today.start'))}
     </Button>

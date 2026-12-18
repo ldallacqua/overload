@@ -32,7 +32,7 @@ export function PageHeader({ title, subtitle, backTo, action, className }: PageH
           size="icon-lg"
           onClick={goBack}
           aria-label={t('common.back')}
-          className="-ml-2"
+          className="-ml-3 size-11"
         >
           <ChevronLeft className="size-6" />
         </Button>

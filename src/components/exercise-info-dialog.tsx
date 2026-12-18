@@ -1,4 +1,4 @@
-import { ChartLine } from 'lucide-react'
+import { ChartLine, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -21,13 +22,24 @@ export function ExerciseInfoDialog({ exerciseId, trigger }: { exerciseId: Exerci
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent>
+      {/* Own close button: the generated one is 28 px, below the 44 px touch target. */}
+      <DialogContent showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>{exerciseName(t, exerciseId)}</DialogTitle>
+          <DialogTitle className="pr-10">{exerciseName(t, exerciseId)}</DialogTitle>
           <DialogDescription className="text-left">{exerciseCues(t, exerciseId)}</DialogDescription>
         </DialogHeader>
+        <DialogClose asChild>
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            className="absolute top-1 right-1 size-11"
+            aria-label={t('common.close')}
+          >
+            <X className="size-5" />
+          </Button>
+        </DialogClose>
         <ExerciseTags exerciseId={exerciseId} />
-        <Button variant="outline" size="lg" asChild>
+        <Button variant="outline" size="lg" className="h-11" asChild>
           <Link to={`/exercise/${exerciseId}`}>
             <ChartLine aria-hidden />
             {t('exercise.history')}

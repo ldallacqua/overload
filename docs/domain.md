@@ -63,8 +63,10 @@ harder variation, or added load).
 
 ### In the UI
 
-- The workout screen shows "Last time" and the suggestion for every exercise, and pre-fills the inputs
-  (load = suggestion, or the load of the previous set in this session if the user changed it; reps = goal).
+- The workout screen shows "Last time" and the suggestion for every exercise. The **load** is pre-filled (the
+  suggestion, or the load of the previous set in this session if the user changed it): it is the plan. The
+  **reps** (or seconds) are never pre-filled (the goal is shown in the column header): they are the result, and
+  progression is only as good as what was really done. Logging a set without them explains what's missing.
 - The exercise screen shows the next suggestion, a chart of the session metric (`src/domain/stats.ts`:
   heaviest load / best set / longest hold) and the full history.
 

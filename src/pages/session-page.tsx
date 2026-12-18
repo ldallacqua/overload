@@ -10,14 +10,28 @@ import { RestTimer } from '@/components/rest-timer'
 import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
+import type { ExerciseId } from '@/data/exercises'
 import { getWorkout } from '@/data/programs'
 import { deleteSession, finishSession } from '@/db/sessions'
+import { countSets } from '@/domain/stats'
 import { useSession, useSessionSets } from '@/hooks/use-data'
 import { useNow } from '@/hooks/use-now'
 import { useWakeLock } from '@/hooks/use-wake-lock'
 import { programText, workoutText } from '@/i18n/names'
 import { formatDuration, formatLongDate } from '@/lib/format'
+import { scrollBehavior } from '@/lib/motion'
+import { cn } from '@/lib/utils'
 import { NotFoundPage } from '@/pages/not-found-page'
+
+/** A rest between sets. `open` turns false first, so the bar can slide away before it unmounts. */
+interface Rest {
+  endsAt: number
+  totalSec: number
+  open: boolean
+}
+
+const FINISH_ANCHOR = 'finish-workout'
+const exerciseAnchor = (exerciseId: ExerciseId) => `exercise-${exerciseId}`
 
 /** Log a workout in progress, or review/edit a completed one. */
 export function SessionPage() {
@@ -26,7 +40,7 @@ export function SessionPage() {
   const { sessionId } = useParams()
   const session = useSession(sessionId)
   const sets = useSessionSets(sessionId)
-  const [rest, setRest] = useState<{ endsAt: number; totalSec: number } | null>(null)
+  const [rest, setRest] = useState<Rest | null>(null)
 
   const inProgress = session?.status === 'in-progress'
   useWakeLock(inProgress)
@@ -36,12 +50,8 @@ export function SessionPage() {
   const workout = session ? getWorkout(session.programId, session.workoutId) : undefined
   if (!session || !workout) return <NotFoundPage message={t('session.notFound')} />
 
-  const totalSets = workout.exercises.reduce((sum, item) => sum + item.sets, 0)
-  const doneSets = workout.exercises.reduce(
-    (sum, item) =>
-      sum + sets.filter((set) => set.exerciseId === item.exerciseId && set.setIndex < item.sets).length,
-    0,
-  )
+  const { done: doneSets, total: totalSets } = countSets(workout.exercises, sets)
+  const allDone = doneSets >= totalSets
 
   const subtitle = inProgress
     ? `${formatDuration(now - session.startedAt)} · ${t('session.setsProgress', { done: doneSets, total: totalSets })}`
@@ -52,6 +62,21 @@ export function SessionPage() {
       ]
         .filter(Boolean)
         .join(' · ')
+
+  /** After an exercise is done, bring the next unfinished one (or the finish button) into view. */
+  const showNext = (exerciseId: ExerciseId) => {
+    const exercises = workout.exercises
+    const at = exercises.findIndex((item) => item.exerciseId === exerciseId)
+    const next = [...exercises.slice(at + 1), ...exercises.slice(0, at)].find(
+      (item) => countSets([item], sets).done < item.sets,
+    )
+    const target = document.getElementById(next ? exerciseAnchor(next.exerciseId) : FINISH_ANCHOR)
+    // A short pause lets the check animation land before the page moves.
+    window.setTimeout(
+      () => target?.scrollIntoView({ behavior: scrollBehavior(), block: next ? 'start' : 'center' }),
+      350,
+    )
+  }
 
   const finish = async () => {
     await finishSession(session.id)
@@ -66,7 +91,10 @@ export function SessionPage() {
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-lg px-4 pt-[env(safe-area-inset-top)] pb-[calc(10rem+env(safe-area-inset-bottom))]">
+    <div
+      data-session
+      className="mx-auto min-h-dvh max-w-lg px-4 pt-[env(safe-area-inset-top)] pb-[calc(7rem+env(safe-area-inset-bottom))] motion-safe:animate-in motion-safe:fade-in-0"
+    >
       <div className="sticky top-0 z-30 -mx-4 bg-background/95 px-4 pb-3 backdrop-blur supports-backdrop-filter:bg-background/80">
         <PageHeader
           title={workoutText(t, session.programId, session.workoutId)}
@@ -79,6 +107,7 @@ export function SessionPage() {
                 <Button
                   variant="ghost"
                   size="icon-lg"
+                  className="-mr-3 size-11"
                   aria-label={inProgress ? t('session.discard') : t('common.delete')}
                 >
                   <Trash2 className="size-5" />
@@ -109,46 +138,70 @@ export function SessionPage() {
         )}
 
         {workout.exercises.map((prescription) => (
-          <ExerciseLogger
-            key={prescription.exerciseId}
-            sessionId={session.id}
-            prescription={prescription}
-            sets={sets.filter(
-              (set) => set.exerciseId === prescription.exerciseId && set.setIndex < prescription.sets,
-            )}
-            onSetLogged={(restSec) => {
-              if (inProgress) setRest({ endsAt: Date.now() + restSec * 1000, totalSec: restSec })
-            }}
-          />
+          <div key={prescription.exerciseId} id={exerciseAnchor(prescription.exerciseId)}>
+            <ExerciseLogger
+              sessionId={session.id}
+              prescription={prescription}
+              sets={sets.filter(
+                (set) => set.exerciseId === prescription.exerciseId && set.setIndex < prescription.sets,
+              )}
+              onSetLogged={(restSec) => {
+                if (inProgress)
+                  setRest({ endsAt: Date.now() + restSec * 1000, totalSec: restSec, open: true })
+              }}
+              onComplete={inProgress ? () => showNext(prescription.exerciseId) : undefined}
+            />
+          </div>
         ))}
-      </div>
 
-      {inProgress && (
-        <div className="fixed inset-x-0 bottom-0 z-40 bg-linear-to-t from-background via-background/95 to-transparent pt-6 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-          <div className="mx-auto max-w-lg space-y-2 px-4">
-            {rest && (
-              <RestTimer
-                endsAt={rest.endsAt}
-                totalSec={rest.totalSec}
-                onChange={(endsAt) => setRest(endsAt === null ? null : { ...rest, endsAt })}
-              />
-            )}
+        {inProgress && (
+          // At the end of the list, not pinned: logging sets is the main task, finishing comes last.
+          <div id={FINISH_ANCHOR} className="pt-3">
             <ConfirmDialog
               trigger={
-                <Button size="lg" className="h-12 w-full text-base shadow-lg">
+                <Button size="lg" variant={allDone ? 'default' : 'outline'} className="h-12 w-full text-base">
                   <Flag aria-hidden />
                   {t('session.finish')}
                 </Button>
               }
               title={t('session.finishTitle')}
               description={
-                doneSets >= totalSets
+                allDone
                   ? t('session.finishAll')
                   : t('session.finishIncomplete', { done: doneSets, total: totalSets })
               }
               confirmLabel={t('session.finishConfirm')}
               onConfirm={finish}
             />
+          </div>
+        )}
+      </div>
+
+      {inProgress && (
+        <div
+          data-rest-timer={rest?.open ? '' : undefined}
+          inert={!rest?.open}
+          className={cn(
+            'fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] motion-safe:transition-[translate,opacity]',
+            rest?.open
+              ? 'translate-y-0 opacity-100 duration-200 ease-out'
+              : 'pointer-events-none translate-y-full opacity-0 duration-150 ease-in',
+          )}
+          onTransitionEnd={(event) => {
+            if (event.target === event.currentTarget && rest && !rest.open) setRest(null)
+          }}
+        >
+          <div className="mx-auto max-w-lg">
+            {rest && (
+              <RestTimer
+                endsAt={rest.endsAt}
+                totalSec={rest.totalSec}
+                active={rest.open}
+                onChange={(endsAt) =>
+                  setRest(endsAt === null ? { ...rest, open: false } : { ...rest, endsAt })
+                }
+              />
+            )}
           </div>
         </div>
       )}

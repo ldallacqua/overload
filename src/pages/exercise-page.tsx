@@ -85,7 +85,7 @@ function ExerciseDetails({ exerciseId }: { exerciseId: ExerciseId }) {
             <li key={session.id}>
               <Link
                 to={`/session/${session.id}`}
-                className="flex items-center gap-3 px-4 py-3 hover:bg-muted"
+                className="flex items-center gap-3 px-4 py-3 hover:bg-muted active:bg-muted motion-safe:transition-colors"
               >
                 <div className="min-w-0 flex-1">
                   <p className="text-sm text-muted-foreground">

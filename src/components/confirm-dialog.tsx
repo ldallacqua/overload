@@ -40,9 +40,12 @@ export function ConfirmDialog({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel size="lg">{t('common.cancel')}</AlertDialogCancel>
+          <AlertDialogCancel size="lg" className="h-11">
+            {t('common.cancel')}
+          </AlertDialogCancel>
           <AlertDialogAction
             size="lg"
+            className="h-11"
             variant={destructive ? 'destructive' : 'default'}
             onClick={() => void onConfirm()}
           >

@@ -11,13 +11,15 @@ interface RestTimerProps {
   /** Epoch ms when the rest ends. Timestamps keep it right after the phone sleeps. */
   endsAt: number
   totalSec: number
+  /** False while the timer slides away: it stops counting and stays quiet. */
+  active: boolean
   onChange: (endsAt: number | null) => void
 }
 
-/** Countdown between sets. Vibrates (where supported) when it ends. */
-export function RestTimer({ endsAt, totalSec, onChange }: RestTimerProps) {
+/** Compact countdown bar between sets. Vibrates (where supported) when it ends. */
+export function RestTimer({ endsAt, totalSec, active, onChange }: RestTimerProps) {
   const { t } = useTranslation()
-  const now = useNow(250)
+  const now = useNow(active ? 250 : 0)
   const remaining = Math.max(0, endsAt - now)
   const finished = remaining === 0
   const onFinished = useEffectEvent(() => {
@@ -27,27 +29,27 @@ export function RestTimer({ endsAt, totalSec, onChange }: RestTimerProps) {
   })
 
   useEffect(() => {
-    if (finished) onFinished()
-  }, [finished])
+    if (finished && active) onFinished()
+  }, [finished, active])
 
   const percent = Math.min(100, (remaining / (totalSec * 1000)) * 100)
 
   return (
-    <div role="timer" aria-live="off" className="space-y-2 rounded-xl border bg-card p-3 shadow-lg">
-      <div className="flex items-center gap-3">
-        <Timer className="size-5 text-primary" aria-hidden />
-        <div className="flex-1">
-          <p className="text-xs text-muted-foreground">{t('rest.title')}</p>
-          <p className="text-2xl font-semibold tabular-nums">{formatDuration(remaining + 999)}</p>
-        </div>
-        <Button variant="outline" size="lg" onClick={() => onChange(endsAt + 15_000)}>
+    <div role="timer" aria-live="off" className="overflow-hidden rounded-xl border bg-card shadow-lg">
+      <div className="flex items-center gap-2 p-2 pl-3">
+        <Timer className="size-5 shrink-0 text-primary" aria-hidden />
+        <p className="flex min-w-0 flex-1 items-baseline gap-2">
+          <span className="truncate text-sm text-muted-foreground">{t('rest.title')}</span>
+          <span className="text-xl font-semibold tabular-nums">{formatDuration(remaining + 999)}</span>
+        </p>
+        <Button variant="outline" size="lg" className="h-11" onClick={() => onChange(endsAt + 15_000)}>
           {t('rest.add')}
         </Button>
-        <Button variant="secondary" size="lg" onClick={() => onChange(null)}>
+        <Button variant="secondary" size="lg" className="h-11" onClick={() => onChange(null)}>
           {t('rest.skip')}
         </Button>
       </div>
-      <Progress value={percent} aria-hidden />
+      <Progress value={percent} aria-hidden className="h-1 rounded-none" />
     </div>
   )
 }

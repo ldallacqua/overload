@@ -1,6 +1,6 @@
 import { CalendarCheck, ChartLine, ListChecks, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, useLocation } from 'react-router'
 import { cn } from '@/lib/utils'
 
 const NAV_ITEMS = [
@@ -12,10 +12,17 @@ const NAV_ITEMS = [
 
 /** Shell for the main tabs: page content + fixed bottom navigation. */
 export function AppLayout() {
+  const { pathname } = useLocation()
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col">
       <main className="flex-1 px-4 pt-[env(safe-area-inset-top)] pb-[calc(5rem+env(safe-area-inset-bottom))]">
-        <Outlet />
+        {/* Keyed by path so each page fades in when you switch tabs. */}
+        <div
+          key={pathname}
+          className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1"
+        >
+          <Outlet />
+        </div>
       </main>
       <BottomNav />
     </div>

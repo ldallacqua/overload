@@ -20,7 +20,8 @@
     "goHome": "Go to Today",
     "reps": "reps",
     "error": "Something went wrong.",
-    "reload": "Reload"
+    "reload": "Reload",
+    "close": "Close"
   },
   "prescription": {
     "reps": "{{sets}} × {{min}}–{{max}} reps",
@@ -33,6 +34,7 @@
     "startedAt": "Started at {{time}}",
     "todaysWorkout": "Today's workout",
     "done": "Done",
+    "partial": "Partial",
     "restDayTitle": "Rest day",
     "restDayText": "Recovery is part of training. A light walk or some stretching is a great idea.",
     "nextWorkout": "Next: {{day}} — {{workout}}",
@@ -74,6 +76,10 @@
     "set": "Set",
     "reps": "Reps",
     "seconds": "Sec",
+    "goal": "goal {{goal}}",
+    "enterReps": "Enter the reps you did",
+    "enterSeconds": "Enter the seconds you held",
+    "enterWeight": "Enter the weight",
     "logSet": "Log set {{number}}",
     "undoSet": "Undo set {{number}}",
     "setsProgress": "{{done}}/{{total}} sets",

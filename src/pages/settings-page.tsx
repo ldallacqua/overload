@@ -46,12 +46,12 @@ export function SettingsPage() {
           <div className="space-y-2">
             <Label htmlFor="language">{t('settings.language')}</Label>
             <Select value={i18n.resolvedLanguage} onValueChange={(value) => void i18n.changeLanguage(value)}>
-              <SelectTrigger id="language" className="h-11 w-full">
+              <SelectTrigger id="language" className="w-full data-[size=default]:h-11">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {LANGUAGES.map((language) => (
-                  <SelectItem key={language.code} value={language.code}>
+                  <SelectItem key={language.code} value={language.code} className="h-11">
                     {language.label}
                   </SelectItem>
                 ))}
@@ -80,12 +80,12 @@ export function SettingsPage() {
           <div className="space-y-2">
             <Label htmlFor="program">{t('settings.program')}</Label>
             <Select value={program.id} onValueChange={setProgramId}>
-              <SelectTrigger id="program" className="h-11 w-full">
+              <SelectTrigger id="program" className="w-full data-[size=default]:h-11">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {PROGRAMS.map((item) => (
-                  <SelectItem key={item.id} value={item.id}>
+                  <SelectItem key={item.id} value={item.id} className="h-11">
                     {programText(t, item.id, 'name')}
                   </SelectItem>
                 ))}
@@ -115,7 +115,7 @@ export function SettingsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Button variant="outline" size="lg" asChild>
+          <Button variant="outline" size="lg" className="h-11" asChild>
             <a href={REPO_URL} target="_blank" rel="noreferrer">
               <ExternalLink aria-hidden />
               {t('settings.sourceCode')}

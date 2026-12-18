@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { getWorkout } from '@/data/programs'
+import type { SessionRecord, SetRecord } from '@/db/database'
 import {
   addDays,
   getNextScheduledDay,
@@ -17,8 +18,9 @@ import {
   getWeekDates,
   isSameDay,
 } from '@/domain/schedule'
+import { countSets } from '@/domain/stats'
 import { useActiveProgram } from '@/hooks/use-active-program'
-import { useActiveSession, useSessionsBetween } from '@/hooks/use-data'
+import { useActiveSession, useSessionSets, useSessionsBetween } from '@/hooks/use-data'
 import { useNow } from '@/hooks/use-now'
 import { workoutText } from '@/i18n/names'
 import { formatDuration, formatLongDate, formatTime, formatWeekday } from '@/lib/format'
@@ -36,6 +38,7 @@ export function TodayPage() {
   const weekSessions = useSessionsBetween(weekStart, weekEnd) ?? []
   const completedThisWeek = weekSessions.filter((session) => session.status === 'completed')
   const completedToday = completedThisWeek.find((session) => isSameDay(session.startedAt, today))
+  const completedTodaySets = useSessionSets(completedToday?.id)
   const trainingDays = getTrainingWeekdays(program).length
 
   const todayWorkoutId = getScheduledWorkoutId(program, today)
@@ -69,27 +72,16 @@ export function TodayPage() {
         </Card>
       )}
 
-      {todayWorkout ? (
+      {completedToday ? (
+        <DoneTodayCard session={completedToday} sets={completedTodaySets} />
+      ) : todayWorkout ? (
         <WorkoutCard
           program={program}
           workout={todayWorkout}
           eyebrow={t('today.todaysWorkout')}
           activeSession={activeSession}
-          badge={
-            completedToday && (
-              <Badge>
-                <CircleCheck aria-hidden />
-                {t('today.done')}
-              </Badge>
-            )
-          }
-          footer={
-            completedToday ? (
-              <Button variant="outline" size="lg" className="h-12 w-full text-base" asChild>
-                <Link to={`/session/${completedToday.id}`}>{t('today.viewSession')}</Link>
-              </Button>
-            ) : undefined
-          }
+          // A workout in progress is the main action; then starting today's is secondary.
+          startVariant={activeSession ? 'outline' : 'default'}
         />
       ) : (
         <Card>
@@ -138,7 +130,12 @@ export function TodayPage() {
                   <CardDescription>{workoutText(t, program.id, workout.id, 'focus')}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <StartWorkoutButton program={program} workout={workout} activeSession={activeSession} />
+                  <StartWorkoutButton
+                    program={program}
+                    workout={workout}
+                    activeSession={activeSession}
+                    variant="outline"
+                  />
                 </CardContent>
               </Card>
             ))}
@@ -146,5 +143,53 @@ export function TodayPage() {
         </section>
       )}
     </div>
+  )
+}
+
+/** Today's workout once it is finished: a short summary instead of the full exercise list. */
+function DoneTodayCard({
+  session,
+  sets,
+}: {
+  session: SessionRecord
+  sets: readonly SetRecord[] | undefined
+}) {
+  const { t } = useTranslation()
+  const workout = getWorkout(session.programId, session.workoutId)
+  const count = workout && sets ? countSets(workout.exercises, sets) : undefined
+  const minutes = session.finishedAt
+    ? Math.round((session.finishedAt - session.startedAt) / 60_000)
+    : undefined
+
+  return (
+    <Card>
+      <CardHeader>
+        <p className="text-xs font-medium tracking-wide text-primary uppercase">{t('today.todaysWorkout')}</p>
+        <CardTitle className="text-xl">{workoutText(t, session.programId, session.workoutId)}</CardTitle>
+        {count && (
+          <>
+            <CardDescription className="tabular-nums">
+              {t('session.setsProgress', { done: count.done, total: count.total })}
+              {minutes !== undefined && ` · ${t('session.minutes', { count: minutes })}`}
+            </CardDescription>
+            <CardAction>
+              {count.done >= count.total ? (
+                <Badge>
+                  <CircleCheck aria-hidden />
+                  {t('today.done')}
+                </Badge>
+              ) : (
+                <Badge variant="secondary">{t('today.partial')}</Badge>
+              )}
+            </CardAction>
+          </>
+        )}
+      </CardHeader>
+      <CardContent>
+        <Button variant="outline" size="lg" className="h-11 w-full" asChild>
+          <Link to={`/session/${session.id}`}>{t('today.viewSession')}</Link>
+        </Button>
+      </CardContent>
+    </Card>
   )
 }
