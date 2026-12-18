@@ -1,0 +1,285 @@
+{
+  "app": {
+    "name": "Overload",
+    "tagline": "Your workouts and load progression"
+  },
+  "nav": {
+    "today": "Today",
+    "program": "Program",
+    "progress": "Progress",
+    "settings": "Settings"
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "kg": "kg",
+    "sec": "s",
+    "perSide": "per side",
+    "notFound": "Page not found",
+    "goHome": "Go to Today",
+    "reps": "reps",
+    "error": "Something went wrong.",
+    "reload": "Reload"
+  },
+  "prescription": {
+    "reps": "{{sets}} × {{min}}–{{max}} reps",
+    "seconds": "{{sets}} × {{min}}–{{max}} s",
+    "rest": "Rest {{seconds}} s"
+  },
+  "today": {
+    "title": "Today",
+    "inProgressTitle": "Workout in progress",
+    "startedAt": "Started at {{time}}",
+    "todaysWorkout": "Today's workout",
+    "done": "Done",
+    "restDayTitle": "Rest day",
+    "restDayText": "Recovery is part of training. A light walk or some stretching is a great idea.",
+    "nextWorkout": "Next: {{day}} — {{workout}}",
+    "start": "Start workout",
+    "viewSession": "View workout",
+    "otherWorkouts": "Train another workout",
+    "otherWorkoutsHint": "Missed a day? You can do any workout.",
+    "thisWeek": "This week",
+    "weekProgress": "{{done}} of {{total}} workouts",
+    "exercises_one": "{{count}} exercise",
+    "exercises_other": "{{count}} exercises",
+    "sets_one": "{{count}} set",
+    "sets_other": "{{count}} sets"
+  },
+  "session": {
+    "warmup": "Warm-up",
+    "lastTime": "Last time",
+    "noHistory": "No history yet",
+    "suggestion": {
+      "weighted": {
+        "first-time": "First time: choose a load you can lift {{goal}}+ times with 2–3 reps to spare.",
+        "increase": "Go up to {{weight}} kg",
+        "repeat": "Keep {{weight}} kg — aim for {{goal}} reps",
+        "decrease": "Drop to {{weight}} kg and build back up"
+      },
+      "bodyweight": {
+        "first-time": "First time: aim for {{goal}} clean reps.",
+        "increase": "Top of the range! Make it harder: slower reps or a harder variation.",
+        "repeat": "Aim for {{goal}} reps",
+        "decrease": "Aim for {{goal}} reps"
+      },
+      "timed": {
+        "first-time": "First time: hold for {{goal}} s.",
+        "increase": "Top of the range! Try a harder variation.",
+        "repeat": "Aim for {{goal}} s",
+        "decrease": "Aim for {{goal}} s"
+      }
+    },
+    "set": "Set",
+    "reps": "Reps",
+    "seconds": "Sec",
+    "logSet": "Log set {{number}}",
+    "undoSet": "Undo set {{number}}",
+    "setsProgress": "{{done}}/{{total}} sets",
+    "finish": "Finish workout",
+    "finishTitle": "Finish workout?",
+    "finishIncomplete": "You logged {{done}} of {{total}} sets. Progression will use what you logged.",
+    "finishAll": "All sets logged. Nice work!",
+    "finishConfirm": "Finish",
+    "finished": "Workout saved. Great job!",
+    "discard": "Discard workout",
+    "discardTitle": "Discard this workout?",
+    "discardText": "All sets logged in this workout will be deleted. This cannot be undone.",
+    "discarded": "Workout discarded",
+    "deleteTitle": "Delete this workout?",
+    "deleteText": "This workout and its sets will be removed from your history. This cannot be undone.",
+    "deleted": "Workout deleted",
+    "completedOn": "Completed on {{date}}",
+    "minutes": "{{count}} min",
+    "notFound": "Workout not found",
+    "howTo": "How to do it"
+  },
+  "rest": {
+    "title": "Rest",
+    "skip": "Skip",
+    "add": "+15 s",
+    "over": "Rest over — next set!"
+  },
+  "program": {
+    "title": "Program",
+    "schedule": "Schedule",
+    "startThis": "Start this workout",
+    "howItWorksTitle": "How load progression works",
+    "howItWorks1": "Each exercise has a rep range, like 10–12. Keep the same load and add reps until every set reaches the top of the range.",
+    "howItWorks2": "Then the app suggests the next load up, and you start again from the bottom of the range. If every set falls below the range, it suggests going down.",
+    "howItWorks3": "Leave 2–3 reps in reserve: end each set feeling you could do a couple more with good form.",
+    "safetyTitle": "Before you start",
+    "safetyText": "If you have a health condition or have been inactive for a long time, talk to a doctor first. Stop any exercise that causes sharp pain — muscle burn is fine."
+  },
+  "progress": {
+    "title": "Progress",
+    "workoutsDone": "Workouts done",
+    "thisWeek": "This week",
+    "exercises": "Exercises",
+    "history": "History",
+    "empty": "Log your first workout to see your progress here.",
+    "since": "{{value}} since the start"
+  },
+  "exercise": {
+    "muscles": "Muscles",
+    "equipment": "Equipment",
+    "next": "Next time",
+    "chart": {
+      "weighted": "Load (kg)",
+      "bodyweight": "Best set (reps)",
+      "timed": "Longest hold (s)"
+    },
+    "history": "History",
+    "empty": "No sets logged for this exercise yet.",
+    "notFound": "Exercise not found"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "program": "Active program",
+    "data": "Your data",
+    "dataText": "Everything is stored only on this device. Export a backup regularly to keep it safe or to move it to another phone.",
+    "export": "Export backup",
+    "import": "Import backup",
+    "exported": "Backup downloaded",
+    "imported": "Imported {{sessions}} workouts",
+    "importFailed": "This file is not a valid Overload backup.",
+    "persisted": "Storage is protected from automatic cleanup.",
+    "notPersisted": "The browser may clear data when the device is low on space. Install the app to protect it.",
+    "installTitle": "Install on your phone",
+    "installText": "iPhone (Safari): Share → Add to Home Screen. Android (Chrome): menu ⋮ → Install app.",
+    "about": "About",
+    "version": "Version {{version}}",
+    "sourceCode": "Source code"
+  },
+  "pwa": {
+    "updateAvailable": "A new version is available.",
+    "update": "Update",
+    "offlineReady": "Ready to work offline."
+  },
+  "muscles": {
+    "quads": "Quads",
+    "hamstrings": "Hamstrings",
+    "glutes": "Glutes",
+    "calves": "Calves",
+    "chest": "Chest",
+    "back": "Back",
+    "shoulders": "Shoulders",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "core": "Core"
+  },
+  "equipment": {
+    "machine": "Machine",
+    "cable": "Cable",
+    "dumbbell": "Dumbbells",
+    "barbell": "Barbell",
+    "bodyweight": "Bodyweight"
+  },
+  "exercises": {
+    "leg-press": {
+      "name": "Leg press",
+      "cues": "Feet shoulder-width apart on the platform. Lower until your knees reach about 90°, keeping your lower back on the pad, then push through your whole foot. Don't lock your knees at the top."
+    },
+    "goblet-squat": {
+      "name": "Goblet squat",
+      "cues": "Hold one dumbbell vertically against your chest. Sit down between your heels with your chest up and knees following your toes. Go as low as you can with a neutral back."
+    },
+    "leg-extension": {
+      "name": "Leg extension",
+      "cues": "Align your knees with the machine's pivot. Extend your legs smoothly, squeeze for a second at the top and lower slowly."
+    },
+    "seated-leg-curl": {
+      "name": "Seated leg curl",
+      "cues": "Align your knees with the pivot and lock the thigh pad. Curl the pad down and back, then return slowly without letting the weights slam."
+    },
+    "dumbbell-romanian-deadlift": {
+      "name": "Dumbbell Romanian deadlift",
+      "cues": "Soft knees, dumbbells close to your legs. Push your hips back with a flat back until you feel a stretch in your hamstrings, then drive your hips forward to stand up."
+    },
+    "glute-bridge": {
+      "name": "Glute bridge",
+      "cues": "Lie on your back, feet flat and close to your hips. Push through your heels and lift your hips until your body forms a straight line, squeezing your glutes. Start with no load (0 kg) and later add a dumbbell on your hips."
+    },
+    "machine-chest-press": {
+      "name": "Machine chest press",
+      "cues": "Handles at mid-chest height, shoulder blades back and down. Press forward without locking your elbows, then return slowly."
+    },
+    "dumbbell-bench-press": {
+      "name": "Dumbbell bench press",
+      "cues": "Lie on a flat bench with feet on the floor. Lower the dumbbells to the sides of your chest with elbows at about 45°, then press up. Load is per dumbbell."
+    },
+    "incline-push-up": {
+      "name": "Incline push-up",
+      "cues": "Hands on a bench or bar, body in a straight line. Lower your chest to the edge and push back up. The lower the support, the harder it gets."
+    },
+    "seated-dumbbell-shoulder-press": {
+      "name": "Seated dumbbell shoulder press",
+      "cues": "Sit with your back supported. Start with the dumbbells at shoulder height and press overhead without arching your lower back. Load is per dumbbell."
+    },
+    "dumbbell-lateral-raise": {
+      "name": "Dumbbell lateral raise",
+      "cues": "Slight bend in the elbows. Raise the dumbbells out to the sides up to shoulder height, then lower slowly. Light load, no swinging. Load is per dumbbell."
+    },
+    "cable-triceps-pushdown": {
+      "name": "Cable triceps pushdown",
+      "cues": "Elbows pinned to your sides. Push the bar or rope down until your arms are straight, then return slowly to about 90°."
+    },
+    "lat-pulldown": {
+      "name": "Lat pulldown",
+      "cues": "Grip slightly wider than your shoulders. Lean back a little and pull the bar to your upper chest, driving your elbows down. Return with control."
+    },
+    "seated-cable-row": {
+      "name": "Seated cable row",
+      "cues": "Sit tall with a slight bend in your knees. Pull the handle to your belly, squeezing your shoulder blades together, then let your arms extend slowly."
+    },
+    "one-arm-dumbbell-row": {
+      "name": "One-arm dumbbell row",
+      "cues": "One hand and one knee on a bench, back flat. Pull the dumbbell toward your hip and lower it slowly. Do all reps on one side, then switch."
+    },
+    "dumbbell-biceps-curl": {
+      "name": "Dumbbell biceps curl",
+      "cues": "Stand tall with your elbows close to your body. Curl the dumbbells up without swinging, then lower slowly. Load is per dumbbell."
+    },
+    "plank": {
+      "name": "Plank",
+      "cues": "Forearms on the floor, elbows under your shoulders. Keep a straight line from head to heels, squeezing your glutes and abs. Breathe normally."
+    },
+    "side-plank": {
+      "name": "Side plank",
+      "cues": "Forearm under your shoulder, body in a straight line. Lift your hips and hold. Easier version: knees bent on the floor. Time is per side."
+    },
+    "dead-bug": {
+      "name": "Dead bug",
+      "cues": "Lie on your back with arms up and knees at 90°. Slowly extend the opposite arm and leg while keeping your lower back pressed to the floor. Reps are per side."
+    }
+  },
+  "programs": {
+    "beginner-full-body-3x": {
+      "name": "Beginner Full Body · 3×/week",
+      "description": "For people starting from a sedentary lifestyle. Three full-body workouts per week, mostly on machines and dumbbells, with gradual load increases.",
+      "warmup": "5–8 min of easy cardio (bike or brisk walk). Then do one light set of the first exercise.",
+      "workouts": {
+        "a": {
+          "name": "Full Body A",
+          "focus": "Legs, chest, back and core"
+        },
+        "b": {
+          "name": "Full Body B",
+          "focus": "Squat, back, chest and shoulders"
+        },
+        "c": {
+          "name": "Full Body C",
+          "focus": "Posterior chain, arms and core"
+        }
+      }
+    }
+  }
+}

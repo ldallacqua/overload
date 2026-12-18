@@ -1,0 +1,74 @@
+# Domain: training model and load progression
+
+This is the vocabulary used everywhere in the code (`src/domain/types.ts`).
+
+## Concepts
+
+| Term              | Meaning                                                                           | Where                          |
+| ----------------- | --------------------------------------------------------------------------------- | ------------------------------ |
+| **Exercise**      | A movement (e.g. leg press). Has a kind, equipment, muscles and a load increment. | `src/data/exercises.ts`        |
+| **Exercise kind** | `weighted` (kg × reps), `bodyweight` (reps), `timed` (seconds).                   | `ExerciseKind`                 |
+| **Prescription**  | What to do for one exercise in a workout: sets, target range, rest.               | `ExercisePrescription`         |
+| **Workout**       | An ordered list of prescriptions (e.g. "Full Body A").                            | `Workout`                      |
+| **Program**       | A set of workouts plus a weekly schedule (weekday → workout).                     | `Program`, `src/data/programs` |
+| **Session**       | One performed workout: start/finish time, status.                                 | `SessionRecord` (database)     |
+| **Set**           | One performed set inside a session: load, reps or seconds.                        | `SetRecord` (database)         |
+
+Units: loads are stored in **kg**. For dumbbell exercises the load is **per dumbbell**. Weekdays follow
+`Date#getDay()` (0 = Sunday); training weeks start on Monday.
+
+## The first program: Beginner Full Body · 3×/week
+
+For someone coming from a sedentary lifestyle. Defined in
+[`src/data/programs/beginner-full-body-3x.ts`](../src/data/programs/beginner-full-body-3x.ts).
+
+| Day       | Workout     | Exercises                                                                                                  |
+| --------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| Monday    | Full Body A | Leg press, machine chest press, lat pulldown, seated leg curl, seated DB shoulder press, plank             |
+| Wednesday | Full Body B | Goblet squat, seated cable row, DB bench press, leg extension, DB lateral raise, dead bug                  |
+| Friday    | Full Body C | DB Romanian deadlift, incline push-up, one-arm DB row, glute bridge, DB curl, triceps pushdown, side plank |
+
+Design choices:
+
+- **Full body, 3×/week** — each muscle trained 3×/week with low per-session volume: the best fit for beginners.
+- **Machines and dumbbells first** — easier to learn and safer than barbells for a deconditioned person.
+- **Moderate rep ranges (10–15) with 2–3 reps in reserve** — builds work capacity and technique without
+  training to failure.
+- **2–3 sets per exercise, 45–60 min per session** including the warm-up.
+
+## Load progression (double progression)
+
+Implemented in [`src/domain/progression.ts`](../src/domain/progression.ts) as the pure function
+`suggestNext(exercise, prescription, lastSets)`; covered by `progression.test.ts`. It looks only at the
+**last completed session** that included the exercise.
+
+### Weighted exercises
+
+Let _W_ be the heaviest load used last time and _reps_ the reps of the sets done at _W_.
+
+| Condition                                                     | Suggestion   | Next load       | Goal (reps per set)                |
+| ------------------------------------------------------------- | ------------ | --------------- | ---------------------------------- |
+| No history                                                    | `first-time` | user picks      | bottom of range                    |
+| All prescribed sets done **and** every set ≥ top of the range | `increase`   | _W_ + increment | bottom of range                    |
+| Every set < bottom of the range (and _W_ > 0)                 | `decrease`   | _W_ − increment | bottom of range                    |
+| Anything else                                                 | `repeat`     | _W_             | weakest set + 1 (clamped to range) |
+
+The increment is `loadIncrementKg` on the exercise (fallback 2.5 kg). Results are rounded to 0.01 kg.
+
+### Bodyweight and timed exercises
+
+Same idea without load: the goal grows by 1 rep or 5 s from the weakest set until every set reaches the top of
+the range; then the suggestion is `increase`, telling the user to make the exercise harder (slower tempo,
+harder variation, or added load).
+
+### In the UI
+
+- The workout screen shows "Last time" and the suggestion for every exercise, and pre-fills the inputs
+  (load = suggestion, or the load of the previous set in this session if the user changed it; reps = goal).
+- The exercise screen shows the next suggestion, a chart of the session metric (`src/domain/stats.ts`:
+  heaviest load / best set / longest hold) and the full history.
+
+## Not modelled yet
+
+Program phases (e.g. moving to a 4-day split after a few months), deloads, RPE logging, exercise
+substitutions and body-weight tracking. See [roadmap.md](roadmap.md).

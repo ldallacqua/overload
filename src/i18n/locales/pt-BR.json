@@ -1,0 +1,285 @@
+{
+  "app": {
+    "name": "Overload",
+    "tagline": "Seus treinos e progressão de carga"
+  },
+  "nav": {
+    "today": "Hoje",
+    "program": "Programa",
+    "progress": "Progresso",
+    "settings": "Ajustes"
+  },
+  "common": {
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "kg": "kg",
+    "sec": "s",
+    "perSide": "por lado",
+    "notFound": "Página não encontrada",
+    "goHome": "Ir para Hoje",
+    "reps": "reps",
+    "error": "Algo deu errado.",
+    "reload": "Recarregar"
+  },
+  "prescription": {
+    "reps": "{{sets}} × {{min}}–{{max}} reps",
+    "seconds": "{{sets}} × {{min}}–{{max}} s",
+    "rest": "Descanso {{seconds}} s"
+  },
+  "today": {
+    "title": "Hoje",
+    "inProgressTitle": "Treino em andamento",
+    "startedAt": "Começou às {{time}}",
+    "todaysWorkout": "Treino de hoje",
+    "done": "Feito",
+    "restDayTitle": "Dia de descanso",
+    "restDayText": "Recuperação também é treino. Uma caminhada leve ou alongamento é uma ótima ideia.",
+    "nextWorkout": "Próximo: {{day}} — {{workout}}",
+    "start": "Começar treino",
+    "viewSession": "Ver treino",
+    "otherWorkouts": "Fazer outro treino",
+    "otherWorkoutsHint": "Perdeu um dia? Você pode fazer qualquer treino.",
+    "thisWeek": "Esta semana",
+    "weekProgress": "{{done}} de {{total}} treinos",
+    "exercises_one": "{{count}} exercício",
+    "exercises_other": "{{count}} exercícios",
+    "sets_one": "{{count}} série",
+    "sets_other": "{{count}} séries"
+  },
+  "session": {
+    "warmup": "Aquecimento",
+    "lastTime": "Última vez",
+    "noHistory": "Sem histórico ainda",
+    "suggestion": {
+      "weighted": {
+        "first-time": "Primeira vez: escolha uma carga que você consiga levantar {{goal}}+ vezes, sobrando 2–3 repetições.",
+        "increase": "Suba para {{weight}} kg",
+        "repeat": "Mantenha {{weight}} kg — busque {{goal}} reps",
+        "decrease": "Reduza para {{weight}} kg e evolua de novo"
+      },
+      "bodyweight": {
+        "first-time": "Primeira vez: busque {{goal}} repetições bem feitas.",
+        "increase": "Topo da faixa! Deixe mais difícil: repetições mais lentas ou uma variação mais difícil.",
+        "repeat": "Busque {{goal}} reps",
+        "decrease": "Busque {{goal}} reps"
+      },
+      "timed": {
+        "first-time": "Primeira vez: segure por {{goal}} s.",
+        "increase": "Topo da faixa! Tente uma variação mais difícil.",
+        "repeat": "Busque {{goal}} s",
+        "decrease": "Busque {{goal}} s"
+      }
+    },
+    "set": "Série",
+    "reps": "Reps",
+    "seconds": "Seg",
+    "logSet": "Registrar série {{number}}",
+    "undoSet": "Desfazer série {{number}}",
+    "setsProgress": "{{done}}/{{total}} séries",
+    "finish": "Finalizar treino",
+    "finishTitle": "Finalizar treino?",
+    "finishIncomplete": "Você registrou {{done}} de {{total}} séries. A progressão vai usar o que foi registrado.",
+    "finishAll": "Todas as séries registradas. Muito bem!",
+    "finishConfirm": "Finalizar",
+    "finished": "Treino salvo. Mandou bem!",
+    "discard": "Descartar treino",
+    "discardTitle": "Descartar este treino?",
+    "discardText": "Todas as séries registradas neste treino serão apagadas. Não dá para desfazer.",
+    "discarded": "Treino descartado",
+    "deleteTitle": "Excluir este treino?",
+    "deleteText": "Este treino e suas séries serão removidos do histórico. Não dá para desfazer.",
+    "deleted": "Treino excluído",
+    "completedOn": "Concluído em {{date}}",
+    "minutes": "{{count}} min",
+    "notFound": "Treino não encontrado",
+    "howTo": "Como fazer"
+  },
+  "rest": {
+    "title": "Descanso",
+    "skip": "Pular",
+    "add": "+15 s",
+    "over": "Fim do descanso — próxima série!"
+  },
+  "program": {
+    "title": "Programa",
+    "schedule": "Agenda",
+    "startThis": "Começar este treino",
+    "howItWorksTitle": "Como funciona a progressão de carga",
+    "howItWorks1": "Cada exercício tem uma faixa de repetições, como 10–12. Mantenha a mesma carga e aumente as repetições até todas as séries chegarem ao topo da faixa.",
+    "howItWorks2": "Aí o app sugere a próxima carga, e você recomeça do início da faixa. Se todas as séries ficarem abaixo da faixa, ele sugere reduzir.",
+    "howItWorks3": "Deixe 2–3 repetições em reserva: termine cada série sentindo que conseguiria fazer mais algumas com boa técnica.",
+    "safetyTitle": "Antes de começar",
+    "safetyText": "Se você tem algum problema de saúde ou está parado há muito tempo, converse com um médico antes. Pare qualquer exercício que cause dor aguda — queimação muscular é normal."
+  },
+  "progress": {
+    "title": "Progresso",
+    "workoutsDone": "Treinos feitos",
+    "thisWeek": "Esta semana",
+    "exercises": "Exercícios",
+    "history": "Histórico",
+    "empty": "Registre seu primeiro treino para ver seu progresso aqui.",
+    "since": "{{value}} desde o início"
+  },
+  "exercise": {
+    "muscles": "Músculos",
+    "equipment": "Equipamento",
+    "next": "Próxima vez",
+    "chart": {
+      "weighted": "Carga (kg)",
+      "bodyweight": "Melhor série (reps)",
+      "timed": "Maior tempo (s)"
+    },
+    "history": "Histórico",
+    "empty": "Nenhuma série registrada para este exercício ainda.",
+    "notFound": "Exercício não encontrado"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themes": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Escuro"
+    },
+    "program": "Programa ativo",
+    "data": "Seus dados",
+    "dataText": "Tudo fica salvo apenas neste aparelho. Exporte um backup de vez em quando para não perder nada ou para passar para outro celular.",
+    "export": "Exportar backup",
+    "import": "Importar backup",
+    "exported": "Backup baixado",
+    "imported": "{{sessions}} treinos importados",
+    "importFailed": "Este arquivo não é um backup válido do Overload.",
+    "persisted": "O armazenamento está protegido contra limpeza automática.",
+    "notPersisted": "O navegador pode apagar os dados se o aparelho ficar sem espaço. Instale o app para protegê-los.",
+    "installTitle": "Instale no celular",
+    "installText": "iPhone (Safari): Compartilhar → Adicionar à Tela de Início. Android (Chrome): menu ⋮ → Instalar app.",
+    "about": "Sobre",
+    "version": "Versão {{version}}",
+    "sourceCode": "Código-fonte"
+  },
+  "pwa": {
+    "updateAvailable": "Uma nova versão está disponível.",
+    "update": "Atualizar",
+    "offlineReady": "Pronto para funcionar offline."
+  },
+  "muscles": {
+    "quads": "Quadríceps",
+    "hamstrings": "Posteriores de coxa",
+    "glutes": "Glúteos",
+    "calves": "Panturrilhas",
+    "chest": "Peito",
+    "back": "Costas",
+    "shoulders": "Ombros",
+    "biceps": "Bíceps",
+    "triceps": "Tríceps",
+    "core": "Core (abdômen e lombar)"
+  },
+  "equipment": {
+    "machine": "Máquina",
+    "cable": "Polia",
+    "dumbbell": "Halteres",
+    "barbell": "Barra",
+    "bodyweight": "Peso corporal"
+  },
+  "exercises": {
+    "leg-press": {
+      "name": "Leg press",
+      "cues": "Pés na largura dos ombros na plataforma. Desça até os joelhos chegarem a uns 90°, mantendo a lombar encostada, e empurre com o pé inteiro. Não trave os joelhos no final."
+    },
+    "goblet-squat": {
+      "name": "Agachamento goblet (com halter)",
+      "cues": "Segure um halter na vertical junto ao peito. Sente entre os calcanhares com o peito aberto e os joelhos acompanhando a ponta dos pés. Desça o quanto conseguir com a coluna neutra."
+    },
+    "leg-extension": {
+      "name": "Cadeira extensora",
+      "cues": "Alinhe os joelhos com o eixo da máquina. Estenda as pernas sem tranco, segure um segundo em cima e desça devagar."
+    },
+    "seated-leg-curl": {
+      "name": "Cadeira flexora",
+      "cues": "Alinhe os joelhos com o eixo e trave o apoio das coxas. Puxe o rolo para baixo e para trás e volte devagar, sem deixar as placas baterem."
+    },
+    "dumbbell-romanian-deadlift": {
+      "name": "Stiff com halteres",
+      "cues": "Joelhos levemente flexionados, halteres perto das pernas. Leve o quadril para trás com a coluna reta até sentir alongar a parte de trás da coxa, depois empurre o quadril à frente para subir."
+    },
+    "glute-bridge": {
+      "name": "Elevação pélvica no solo",
+      "cues": "Deitado de costas, pés apoiados perto do quadril. Empurre com os calcanhares e suba o quadril até o corpo formar uma linha reta, contraindo os glúteos. Comece sem carga (0 kg) e depois apoie um halter no quadril."
+    },
+    "machine-chest-press": {
+      "name": "Supino na máquina",
+      "cues": "Pegadores na altura do meio do peito, escápulas para trás e para baixo. Empurre sem travar os cotovelos e volte devagar."
+    },
+    "dumbbell-bench-press": {
+      "name": "Supino reto com halteres",
+      "cues": "Deitado no banco reto, pés no chão. Desça os halteres ao lado do peito com os cotovelos a uns 45° e empurre para cima. A carga é por halter."
+    },
+    "incline-push-up": {
+      "name": "Flexão inclinada (mãos no banco)",
+      "cues": "Mãos num banco ou barra, corpo em linha reta. Desça o peito até a borda e empurre de volta. Quanto mais baixo o apoio, mais difícil."
+    },
+    "seated-dumbbell-shoulder-press": {
+      "name": "Desenvolvimento sentado com halteres",
+      "cues": "Sente com as costas apoiadas. Comece com os halteres na altura dos ombros e empurre para cima sem arquear a lombar. A carga é por halter."
+    },
+    "dumbbell-lateral-raise": {
+      "name": "Elevação lateral com halteres",
+      "cues": "Cotovelos levemente dobrados. Eleve os halteres para os lados até a altura dos ombros e desça devagar. Carga leve, sem balanço. A carga é por halter."
+    },
+    "cable-triceps-pushdown": {
+      "name": "Tríceps na polia",
+      "cues": "Cotovelos colados ao corpo. Empurre a barra ou corda para baixo até esticar os braços e volte devagar até uns 90°."
+    },
+    "lat-pulldown": {
+      "name": "Puxada frontal",
+      "cues": "Pegada um pouco mais larga que os ombros. Incline levemente o tronco para trás e puxe a barra até a parte de cima do peito, levando os cotovelos para baixo. Volte com controle."
+    },
+    "seated-cable-row": {
+      "name": "Remada baixa na polia",
+      "cues": "Sente com a coluna ereta e os joelhos levemente dobrados. Puxe o pegador até a barriga juntando as escápulas e estique os braços devagar."
+    },
+    "one-arm-dumbbell-row": {
+      "name": "Remada unilateral com halter (serrote)",
+      "cues": "Uma mão e um joelho no banco, costas retas. Puxe o halter em direção ao quadril e desça devagar. Faça todas as repetições de um lado e depois troque."
+    },
+    "dumbbell-biceps-curl": {
+      "name": "Rosca direta com halteres",
+      "cues": "Em pé, cotovelos perto do corpo. Suba os halteres sem balançar o tronco e desça devagar. A carga é por halter."
+    },
+    "plank": {
+      "name": "Prancha",
+      "cues": "Antebraços no chão, cotovelos abaixo dos ombros. Mantenha uma linha reta da cabeça aos calcanhares, contraindo glúteos e abdômen. Respire normalmente."
+    },
+    "side-plank": {
+      "name": "Prancha lateral",
+      "cues": "Antebraço abaixo do ombro, corpo em linha reta. Suba o quadril e segure. Versão mais fácil: joelhos dobrados no chão. O tempo é por lado."
+    },
+    "dead-bug": {
+      "name": "Dead bug",
+      "cues": "Deitado de costas, braços para cima e joelhos a 90°. Estenda devagar o braço e a perna opostos mantendo a lombar colada no chão. As repetições são por lado."
+    }
+  },
+  "programs": {
+    "beginner-full-body-3x": {
+      "name": "Iniciante Corpo Inteiro · 3×/semana",
+      "description": "Para quem está saindo do sedentarismo. Três treinos de corpo inteiro por semana, principalmente em máquinas e halteres, com aumento gradual de carga.",
+      "warmup": "5–8 min de cardio leve (bicicleta ou caminhada rápida). Depois, faça uma série leve do primeiro exercício.",
+      "workouts": {
+        "a": {
+          "name": "Corpo Inteiro A",
+          "focus": "Pernas, peito, costas e core"
+        },
+        "b": {
+          "name": "Corpo Inteiro B",
+          "focus": "Agachamento, costas, peito e ombros"
+        },
+        "c": {
+          "name": "Corpo Inteiro C",
+          "focus": "Posterior, braços e core"
+        }
+      }
+    }
+  }
+}
