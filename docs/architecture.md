@@ -38,7 +38,9 @@ Arrows point to allowed imports. `domain` has no dependencies, so it is trivial 
 3. **Reads** go through `src/hooks/use-data.ts` (`useLiveQuery`), so screens update automatically after writes.
    **Writes** go through `src/db/sessions.ts`.
 4. **Settings** (language, theme, active program) are small values in `localStorage`
-   (`overload.language`, `overload.theme`, `overload.activeProgramId`).
+   (`overload.language`, `overload.theme`, `overload.activeProgramId`). So are two device facts used by
+   the backup reminder: `overload.lastBackupAt` and `overload.backupNudgeSnoozedAt`
+   ([src/hooks/use-backup.ts](../src/hooks/use-backup.ts)). None of these are in backups.
 
 ## Routing
 
@@ -76,9 +78,18 @@ The router `basename` comes from Vite's `BASE_URL` so the app works under `/<rep
 
 ## Theming
 
-Theme tokens are CSS variables in `src/index.css` (shadcn/ui convention, emerald primary). `ThemeProvider`
+Theme tokens are CSS variables in `src/index.css` (shadcn/ui names, "Chalk & Iron" values). `ThemeProvider`
 (`src/components/theme-provider.tsx`) toggles the `dark` class on `<html>`; an inline script in `index.html`
-applies the saved theme before first paint.
+applies the saved theme before first paint. Tokens, surfaces, type and motion rules:
+[design-system.md](design-system.md).
+
+## Motion and loading
+
+- `Providers` wraps the app in `LazyMotion` (features from `src/app/motion-features.ts`, loaded after first
+  paint) and `MotionConfig reducedMotion="user"`. Tokens and variants: `src/lib/motion.ts`.
+- `AppLayout` animates route changes (`AnimatePresence` keyed by path, direction from the tab order).
+- Code splitting: Recharts (exercise chart) and Motion's features are lazy chunks; React and React Router
+  are a separate vendor chunk (`vite.config.ts`) so app updates don't re-download them.
 
 ## Quality gates
 

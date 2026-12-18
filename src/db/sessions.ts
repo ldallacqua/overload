@@ -132,6 +132,13 @@ export async function getLastPerformance(
   return history.find((entry) => entry.session.id !== excludeSessionId)
 }
 
+/** Ids of the exercises logged in at least one completed session. */
+export async function getLoggedExerciseIds(database: OverloadDatabase = db): Promise<Set<string>> {
+  const completed = await database.sessions.where('status').equals('completed').primaryKeys()
+  const sets = await database.sets.where('sessionId').anyOf(completed).toArray()
+  return new Set(sets.map((set) => set.exerciseId))
+}
+
 /** Sessions that started in [from, to), newest first. */
 export async function getSessionsBetween(from: number, to: number, database: OverloadDatabase = db) {
   const sessions = await database.sessions.where('startedAt').between(from, to, true, false).toArray()

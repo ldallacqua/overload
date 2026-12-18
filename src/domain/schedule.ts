@@ -20,6 +20,11 @@ export function isSameDay(a: Date | number, b: Date | number): boolean {
 }
 
 /** First day (Monday, 00:00 local time) of the week that contains `date`. */
+/** How many different calendar days these moments fall on (two workouts on one day count once). */
+export function countDistinctDays(moments: readonly number[]): number {
+  return new Set(moments.map((moment) => startOfDay(new Date(moment)).getTime())).size
+}
+
 export function startOfWeek(date: Date): Date {
   const day = startOfDay(date)
   const diff = (day.getDay() - WEEK_STARTS_ON + 7) % 7

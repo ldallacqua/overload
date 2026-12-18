@@ -17,6 +17,7 @@ import type { AnyProgram, AnyWorkout } from '@/data/programs'
 import type { SessionRecord } from '@/db/database'
 import { startSession } from '@/db/sessions'
 import { exerciseName, workoutText } from '@/i18n/names'
+import { cn } from '@/lib/utils'
 
 interface WorkoutCardProps {
   program: AnyProgram
@@ -50,8 +51,10 @@ export function WorkoutCard({
   return (
     <Card>
       <CardHeader>
-        {eyebrow && <p className="text-xs font-medium tracking-wide text-primary uppercase">{eyebrow}</p>}
-        <CardTitle className="text-xl">{workoutText(t, program.id, workout.id)}</CardTitle>
+        {eyebrow && <p className="eyebrow text-primary">{eyebrow}</p>}
+        <CardTitle className="font-display text-xl font-bold tracking-tight">
+          {workoutText(t, program.id, workout.id)}
+        </CardTitle>
         <CardDescription>
           {workoutText(t, program.id, workout.id, 'focus')} ·{' '}
           {t('today.exercises', { count: workout.exercises.length })} ·{' '}
@@ -61,12 +64,18 @@ export function WorkoutCard({
       </CardHeader>
       <CardContent>
         <ul className="-mx-2 divide-y">
-          {workout.exercises.map((item) => (
+          {workout.exercises.map((item, index) => (
             <li key={item.exerciseId}>
               <Link
                 to={`/exercise/${item.exerciseId}`}
-                className="flex items-center gap-2 rounded-md px-2 py-2.5 hover:bg-muted active:bg-muted motion-safe:transition-colors"
+                className="flex items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-muted active:bg-muted motion-safe:transition-colors"
               >
+                <span
+                  aria-hidden
+                  className="grid size-7 shrink-0 place-items-center rounded-full bg-muted numeral text-xs text-muted-foreground"
+                >
+                  {index + 1}
+                </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{exerciseName(t, item.exerciseId)}</p>
                   <p className="text-xs text-muted-foreground">
@@ -121,7 +130,11 @@ export function StartWorkoutButton({
     <Button
       size="lg"
       variant={variant}
-      className="h-12 w-full text-base"
+      // The main call to action catches the light once when the screen appears.
+      className={cn(
+        'relative h-12 w-full overflow-hidden text-base',
+        variant === 'default' && !blocked && 'sheen',
+      )}
       disabled={blocked}
       onClick={() => void onClick()}
     >

@@ -1,12 +1,14 @@
 import { RotateCw, TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration } from 'react-router'
+import { AmbientBackground } from '@/components/ambient-background'
 import { Button } from '@/components/ui/button'
 
 /** Top-level route element. */
 export function Root() {
   return (
     <>
+      <AmbientBackground />
       <ScrollRestoration />
       <Outlet />
     </>

@@ -46,8 +46,16 @@ export default defineConfig({
     }),
   ],
   build: {
-    // Recharts is split out; the main bundle (React, Radix, i18n, Dexie) is ~240 kB gzip.
+    // Recharts and Motion's features load lazily. React and the router get their own long-lived chunk,
+    // so an app update doesn't make phones download them again.
     chunkSizeWarningLimit: 800,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'react', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/ }],
+        },
+      },
+    },
   },
   resolve: {
     alias: {

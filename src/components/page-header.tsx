@@ -25,7 +25,7 @@ export function PageHeader({ title, subtitle, backTo, action, className }: PageH
   }
 
   return (
-    <header className={cn('flex items-center gap-2 py-4', className)}>
+    <header className={cn('flex items-center gap-2', backTo === undefined ? 'pt-7 pb-5' : 'py-4', className)}>
       {backTo !== undefined && (
         <Button
           variant="ghost"
@@ -38,8 +38,17 @@ export function PageHeader({ title, subtitle, backTo, action, className }: PageH
         </Button>
       )}
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-2xl font-semibold tracking-tight">{title}</h1>
-        {subtitle && <p className="truncate text-sm text-muted-foreground">{subtitle}</p>}
+        {/* Tab pages get a large display title; detail pages a smaller one next to the back button. */}
+        <h1
+          className={cn(
+            // Two lines before cutting: long exercise names and large text stay readable.
+            'line-clamp-2 font-display font-bold tracking-[-0.035em] text-balance break-words',
+            backTo === undefined ? 'text-[2rem] leading-9' : 'text-2xl leading-7',
+          )}
+        >
+          {title}
+        </h1>
+        {subtitle && <p className="mt-0.5 truncate text-sm text-muted-foreground">{subtitle}</p>}
       </div>
       {action}
     </header>

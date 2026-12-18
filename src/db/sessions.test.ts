@@ -7,6 +7,7 @@ import {
   getActiveSession,
   getExerciseHistory,
   getLastPerformance,
+  getLoggedExerciseIds,
   getSessionSets,
   removeSet,
   saveSet,
@@ -95,6 +96,17 @@ describe('sessions', () => {
     // In-progress sessions are not part of the history.
     expect(await getExerciseHistory('leg-press', database)).toHaveLength(2)
     expect(await getLastPerformance('lat-pulldown', undefined, database)).toBeUndefined()
+  })
+
+  it('lists exercises logged in completed sessions only', async () => {
+    await completedSession('leg-press', [{ weightKg: 40, reps: 12 }])
+    const current = await startSession('program', 'b', database)
+    await saveSet(
+      { sessionId: current.id, exerciseId: 'goblet-squat', setIndex: 0, weightKg: 8, reps: 10 },
+      database,
+    )
+
+    expect([...(await getLoggedExerciseIds(database))]).toEqual(['leg-press'])
   })
 
   it('deletes a session together with its sets', async () => {

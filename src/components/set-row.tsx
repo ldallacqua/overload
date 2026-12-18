@@ -1,12 +1,14 @@
 import { Check } from 'lucide-react'
+import { AnimatePresence, m } from 'motion/react'
 import { type FocusEvent, type KeyboardEvent, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DrawCheck } from '@/components/draw-check'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import type { SetRecord } from '@/db/database'
 import type { ExerciseKind, PerformedSet } from '@/domain/types'
 import { parseDecimal, parseInteger } from '@/lib/format'
-import { scrollBehavior } from '@/lib/motion'
+import { bouncy, EASE_OUT_EXPO, haptic, scrollBehavior } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 interface SetRowProps {
@@ -35,6 +37,8 @@ export function SetRow({ label, index, kind, logged, weightKg: plannedKg, onSave
   const [weightDraft, setWeightDraft] = useState<string | null>(null)
   const [valueDraft, setValueDraft] = useState<string | null>(null)
   const [missing, setMissing] = useState<Field | null>(null)
+  // Counts sets logged from this row, so the reward plays on a tap, not when a saved set loads.
+  const [celebrations, setCelebrations] = useState(0)
   const weightInput = useRef<HTMLInputElement>(null)
   const valueInput = useRef<HTMLInputElement>(null)
 
@@ -60,9 +64,14 @@ export function SetRow({ label, index, kind, logged, weightKg: plannedKg, onSave
       ;(firstMissing === 'weight' ? weightInput : valueInput).current?.focus()
       return
     }
+    const isNew = !logged
     await onSave(values())
     setWeightDraft(null)
     setValueDraft(null)
+    if (isNew) {
+      setCelebrations((count) => count + 1)
+      haptic(12)
+    }
   }
 
   const toggle = async () => {
@@ -108,68 +117,105 @@ export function SetRow({ label, index, kind, logged, weightKg: plannedKg, onSave
           : t('session.enterReps')
         : null
 
+  const celebrate = Boolean(logged) && celebrations > 0
+
   return (
-    <div>
-      <div
-        className={cn(
-          'flex items-center gap-2 rounded-lg p-1 motion-safe:transition-colors motion-safe:duration-200',
-          logged && 'bg-primary/10',
-        )}
-      >
-        <span className="w-6 text-center text-sm font-medium text-muted-foreground tabular-nums">
+    // A container query keeps the row usable with large system text: when it gets narrow (in rem),
+    // the number and check share the first line and the fields take the full second line.
+    <div className="@container">
+      <div className="relative flex flex-wrap items-center gap-2 rounded-xl p-1">
+        {/* Logged: the row fills from the left, like chalk across a bar. */}
+        <AnimatePresence>
+          {logged && (
+            <m.span
+              aria-hidden
+              className="absolute inset-0 origin-left rounded-xl bg-primary/12"
+              initial={celebrate ? { scaleX: 0, opacity: 0.4 } : false}
+              animate={{ scaleX: 1, opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+            />
+          )}
+        </AnimatePresence>
+        <span
+          className={cn(
+            'relative w-6 text-center numeral text-sm text-muted-foreground @max-[15rem]:order-1',
+            logged && 'text-primary',
+          )}
+        >
           {number}
         </span>
-        {kind === 'weighted' && (
-          <>
-            <Input
-              ref={weightInput}
-              aria-label={`${label}, ${t('session.set')} ${number}: ${t('common.kg')}`}
-              aria-invalid={missing === 'weight' || undefined}
-              aria-describedby={missing === 'weight' ? hintId : undefined}
-              className={inputClass}
-              inputMode="decimal"
-              enterKeyHint="next"
-              value={weightText}
-              onChange={(event) => {
-                setWeightDraft(event.target.value)
-                setMissing(null)
-              }}
-              onBlur={saveIfLogged}
-              onFocus={onFocus}
-              onKeyDown={onWeightKey}
-            />
-            <span className="text-muted-foreground" aria-hidden>
-              ×
-            </span>
-          </>
-        )}
-        <Input
-          ref={valueInput}
-          aria-label={`${label}, ${t('session.set')} ${number}: ${valueName}`}
-          aria-invalid={missing === 'value' || undefined}
-          aria-describedby={missing === 'value' ? hintId : undefined}
-          className={inputClass}
-          inputMode="numeric"
-          enterKeyHint="done"
-          value={valueText}
-          onChange={(event) => {
-            setValueDraft(event.target.value)
-            setMissing(null)
-          }}
-          onBlur={saveIfLogged}
-          onFocus={onFocus}
-          onKeyDown={onValueKey}
-        />
-        <Button
-          size="icon-lg"
-          variant={logged ? 'default' : 'outline'}
-          className={cn('size-11 shrink-0', logged && 'motion-safe:animate-set-pop')}
-          aria-pressed={Boolean(logged)}
-          aria-label={`${label}: ${logged ? t('session.undoSet', { number }) : t('session.logSet', { number })}`}
-          onClick={() => void toggle()}
+        <div className="relative flex flex-1 items-center gap-2 @max-[15rem]:order-3 @max-[15rem]:basis-full">
+          {kind === 'weighted' && (
+            <>
+              <Input
+                ref={weightInput}
+                aria-label={`${label}, ${t('session.set')} ${number}: ${t('common.kg')}`}
+                aria-invalid={missing === 'weight' || undefined}
+                aria-describedby={missing === 'weight' ? hintId : undefined}
+                className={inputClass}
+                inputMode="decimal"
+                enterKeyHint="next"
+                value={weightText}
+                onChange={(event) => {
+                  setWeightDraft(event.target.value)
+                  setMissing(null)
+                }}
+                onBlur={saveIfLogged}
+                onFocus={onFocus}
+                onKeyDown={onWeightKey}
+              />
+              <span className="text-muted-foreground" aria-hidden>
+                ×
+              </span>
+            </>
+          )}
+          <Input
+            ref={valueInput}
+            aria-label={`${label}, ${t('session.set')} ${number}: ${valueName}`}
+            aria-invalid={missing === 'value' || undefined}
+            aria-describedby={missing === 'value' ? hintId : undefined}
+            className={inputClass}
+            inputMode="numeric"
+            enterKeyHint="done"
+            value={valueText}
+            onChange={(event) => {
+              setValueDraft(event.target.value)
+              setMissing(null)
+            }}
+            onBlur={saveIfLogged}
+            onFocus={onFocus}
+            onKeyDown={onValueKey}
+          />
+        </div>
+        <m.div
+          key={celebrate ? `logged-${celebrations}` : 'idle'}
+          className="relative shrink-0 @max-[15rem]:order-2 @max-[15rem]:ml-auto"
+          initial={celebrate ? { scale: 0.7 } : false}
+          animate={{ scale: 1 }}
+          transition={bouncy}
         >
-          <Check className="size-5" />
-        </Button>
+          {celebrate && (
+            // A ring that ripples out once from the check.
+            <m.span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 rounded-lg ring-2 ring-primary"
+              initial={{ scale: 1, opacity: 0.7 }}
+              animate={{ scale: 1.7, opacity: 0 }}
+              transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
+            />
+          )}
+          <Button
+            size="icon-lg"
+            variant={logged ? 'default' : 'outline'}
+            className="size-11"
+            aria-pressed={Boolean(logged)}
+            aria-label={`${label}: ${logged ? t('session.undoSet', { number }) : t('session.logSet', { number })}`}
+            onClick={() => void toggle()}
+          >
+            {celebrate ? <DrawCheck className="size-5" /> : <Check className="size-5" />}
+          </Button>
+        </m.div>
       </div>
       {hint && (
         <p id={hintId} role="alert" className="px-9 pt-1 pb-1.5 text-sm text-destructive">

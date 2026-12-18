@@ -71,14 +71,15 @@ offline. Your job is an honest, specific critique. Don't flatter, and don't pad.
 4. **Color and theme.** Theme tokens only, no raw colors. The emerald primary marks the main action and key
    accents, not decoration everywhere. WCAG AA contrast (4.5:1 for text, 3:1 for large text and UI parts) in
    **both** themes. Color is never the only signal: pair it with an icon or text.
-5. **Art direction and consistency.** It matches the house style: shadcn/ui "nova", the radius tokens,
-   lucide icons at consistent size and stroke, cards, a calm and focused look, nothing decorative that doesn't
-   help. It reuses existing pieces (`PageHeader`, `ConfirmDialog`, cards, badges, toasts) instead of
+5. **Art direction and consistency.** It matches the design system in [design-system.md](design-system.md):
+   the Chalk & Iron tokens and surfaces, gold only for progression, the type roles, the radius tokens,
+   lucide icons at consistent size and stroke, nothing decorative that doesn't help. It reuses existing pieces (`PageHeader`, `ConfirmDialog`, cards, badges, toasts) instead of
    inventing new ones. It looks like the same app.
-6. **Motion design.** Every animation has a job: orientation, feedback or continuity. Small feedback takes
-   about 100 to 200 ms, entering and leaving 200 to 300 ms; ease-out to enter, ease-in to leave. Animate
+6. **Motion design.** Every animation has a job: orientation, feedback or continuity, and uses the tokens and
+   durations in [design-system.md](design-system.md#motion-srclibmotionts) (springs for feedback, expo
+   ease-out to enter, short exits; `bouncy` only for rewards). Animate
    `transform` and `opacity`, not layout properties, and cause no layout shift. Taps get visible pressed
-   feedback. Nothing blocks input while it animates. `prefers-reduced-motion` is respected (Tailwind
+   feedback. Nothing blocks input while it animates. `prefers-reduced-motion` is respected (`MotionConfig` for JS, Tailwind
    `motion-safe:` / `motion-reduce:`). Also flag **missing** motion where an instant change is jarring, such as
    content swapping or a list item appearing with no transition.
 7. **States.** Loading (Dexie returns `undefined` while loading), empty, first use, error, disabled, success,

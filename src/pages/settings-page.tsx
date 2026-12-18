@@ -1,4 +1,5 @@
 import {
+  DatabaseBackup,
   Download,
   ExternalLink,
   Monitor,
@@ -7,24 +8,32 @@ import {
   ShieldQuestion,
   Smartphone,
   Sun,
+  TriangleAlert,
   Upload,
 } from 'lucide-react'
 import { type ChangeEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/page-header'
+import { Segmented } from '@/components/segmented'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { PROGRAMS } from '@/data/programs'
-import { createBackup, parseBackup, restoreBackup } from '@/db/backup'
+import { parseBackup, restoreBackup } from '@/db/backup'
 import { useActiveProgram } from '@/hooks/use-active-program'
+import { exportBackup, useLastBackupAt } from '@/hooks/use-backup'
 import { type Theme, useTheme } from '@/hooks/use-theme'
 import { LANGUAGES } from '@/i18n'
 import { programText } from '@/i18n/names'
 import { APP_VERSION, REPO_URL } from '@/lib/constants'
+import { useNow } from '@/hooks/use-now'
+import { formatLongDate } from '@/lib/format'
+import { cn } from '@/lib/utils'
+
+/** A backup older than this no longer counts as recent. */
+const FRESH_BACKUP_DAYS = 14
 
 const THEMES = [
   { value: 'system', icon: Monitor },
@@ -39,7 +48,10 @@ export function SettingsPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title={t('settings.title')} />
+      <PageHeader title={t('settings.title')} subtitle={t('settings.subtitle')} />
+
+      {/* Backup first: the data exists only on this phone, so it matters more than preferences. */}
+      <DataCard />
 
       <Card size="sm">
         <CardContent className="space-y-5">
@@ -60,21 +72,19 @@ export function SettingsPage() {
           </div>
 
           <div className="space-y-2">
-            <Label>{t('settings.theme')}</Label>
-            <ToggleGroup
-              type="single"
-              variant="outline"
-              className="w-full"
+            <Label asChild>
+              <p>{t('settings.theme')}</p>
+            </Label>
+            <Segmented
+              label={t('settings.theme')}
               value={theme}
-              onValueChange={(value) => value && setTheme(value as Theme)}
-            >
-              {THEMES.map(({ value, icon: Icon }) => (
-                <ToggleGroupItem key={value} value={value} className="h-11 flex-1">
-                  <Icon aria-hidden />
-                  {t(`settings.themes.${value}`)}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
+              onChange={(value: Theme) => setTheme(value)}
+              options={THEMES.map(({ value, icon }) => ({
+                value,
+                icon,
+                label: t(`settings.themes.${value}`),
+              }))}
+            />
           </div>
 
           <div className="space-y-2">
@@ -94,8 +104,6 @@ export function SettingsPage() {
           </div>
         </CardContent>
       </Card>
-
-      <DataCard />
 
       <Card size="sm">
         <CardHeader>
@@ -128,7 +136,13 @@ export function SettingsPage() {
 }
 
 function DataCard() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lastBackupAt = useLastBackupAt()
+  const now = useNow(60_000)
+  const backupAgeDays =
+    lastBackupAt === null ? null : Math.max(0, Math.floor((now - lastBackupAt) / 86_400_000))
+  // Brand color only for a recent backup: no backup (or an old one) is something to act on.
+  const fresh = backupAgeDays !== null && backupAgeDays <= FRESH_BACKUP_DAYS
   const fileInput = useRef<HTMLInputElement>(null)
   const [persisted, setPersisted] = useState<boolean | null>(null)
 
@@ -136,15 +150,8 @@ function DataCard() {
     void navigator.storage?.persisted?.().then(setPersisted)
   }, [])
 
-  const exportBackup = async () => {
-    const backup = await createBackup()
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `overload-backup-${backup.exportedAt.slice(0, 10)}.json`
-    link.click()
-    URL.revokeObjectURL(url)
+  const backUp = async () => {
+    await exportBackup()
     toast.success(t('settings.exported'))
   }
 
@@ -167,8 +174,23 @@ function DataCard() {
         <CardDescription>{t('settings.dataText')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
+        <p
+          className={cn('flex items-center gap-2 text-sm font-medium', !fresh && 'text-muted-foreground')}
+          title={lastBackupAt === null ? undefined : formatLongDate(lastBackupAt, i18n.language)}
+        >
+          {fresh ? (
+            <DatabaseBackup className="size-4 shrink-0 text-primary" aria-hidden />
+          ) : (
+            <TriangleAlert className="size-4 shrink-0" aria-hidden />
+          )}
+          {backupAgeDays === null
+            ? t('settings.noBackup')
+            : backupAgeDays === 0
+              ? t('settings.backupToday')
+              : t('settings.backupDays', { count: backupAgeDays })}
+        </p>
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="outline" size="lg" className="h-11" onClick={() => void exportBackup()}>
+          <Button variant="outline" size="lg" className="h-11" onClick={() => void backUp()}>
             <Download aria-hidden />
             {t('settings.export')}
           </Button>

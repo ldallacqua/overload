@@ -47,7 +47,23 @@
     "exercises_one": "{{count}} exercício",
     "exercises_other": "{{count}} exercícios",
     "sets_one": "{{count}} série",
-    "sets_other": "{{count}} séries"
+    "sets_other": "{{count}} séries",
+    "dayMissed": "Perdido",
+    "dayPlanned": "Dia de treino",
+    "backupTitle": "Faça um backup",
+    "backupText_one": "{{count}} treino desde o último backup. Seus dados ficam só neste aparelho.",
+    "backupText_other": "{{count}} treinos desde o último backup. Seus dados ficam só neste aparelho.",
+    "backupNever_one": "{{count}} treino registrado e nenhum backup ainda. Seus dados ficam só neste aparelho.",
+    "backupNever_other": "{{count}} treinos registrados e nenhum backup ainda. Seus dados ficam só neste aparelho.",
+    "backupNow": "Fazer backup",
+    "later": "Agora não",
+    "nextTime": "Na próxima, suba",
+    "stepUpWeight": "{{exercise}}: {{weight}} kg",
+    "stepUpHarder": "{{exercise}}: variação mais difícil ou repetições mais lentas",
+    "statSets": "Séries",
+    "statMinutes": "Minutos",
+    "statVolume": "Volume",
+    "alsoToday": "Também hoje"
   },
   "session": {
     "warmup": "Aquecimento",
@@ -85,8 +101,8 @@
     "setsProgress": "{{done}}/{{total}} séries",
     "finish": "Finalizar treino",
     "finishTitle": "Finalizar treino?",
-    "finishIncomplete": "Você registrou {{done}} de {{total}} séries. A progressão vai usar o que foi registrado.",
-    "finishAll": "Todas as séries registradas. Muito bem!",
+    "finishIncomplete": "Você registrou {{done}} de {{total}} séries. O treino será salvo, e a progressão vai usar o que foi registrado.",
+    "finishAll": "Todas as séries registradas. Seu treino será salvo.",
     "finishConfirm": "Finalizar",
     "finished": "Treino salvo. Mandou bem!",
     "discard": "Descartar treino",
@@ -99,7 +115,12 @@
     "completedOn": "Concluído em {{date}}",
     "minutes": "{{count}} min",
     "notFound": "Treino não encontrado",
-    "howTo": "Como fazer"
+    "howTo": "Como fazer",
+    "edit": "Editar séries",
+    "doneEditing": "Concluir edição",
+    "skipped": "Não feito",
+    "deleteWorkout": "Excluir treino",
+    "firstTimeTip": "Novos hoje: {{exercises}}. Escolha uma carga para a meta de repetições, sobrando 2–3."
   },
   "rest": {
     "title": "Descanso",
@@ -109,14 +130,15 @@
   },
   "program": {
     "title": "Programa",
-    "schedule": "Agenda",
     "startThis": "Começar este treino",
     "howItWorksTitle": "Como funciona a progressão de carga",
     "howItWorks1": "Cada exercício tem uma faixa de repetições, como 10–12. Mantenha a mesma carga e aumente as repetições até todas as séries chegarem ao topo da faixa.",
     "howItWorks2": "Aí o app sugere a próxima carga, e você recomeça do início da faixa. Se todas as séries ficarem abaixo da faixa, ele sugere reduzir.",
     "howItWorks3": "Deixe 2–3 repetições em reserva: termine cada série sentindo que conseguiria fazer mais algumas com boa técnica.",
     "safetyTitle": "Antes de começar",
-    "safetyText": "Se você tem algum problema de saúde ou está parado há muito tempo, converse com um médico antes. Pare qualquer exercício que cause dor aguda — queimação muscular é normal."
+    "safetyText": "Se você tem algum problema de saúde ou está parado há muito tempo, converse com um médico antes. Pare qualquer exercício que cause dor aguda — queimação muscular é normal.",
+    "about": "Sobre o programa",
+    "schedule": "Agenda da semana"
   },
   "progress": {
     "title": "Progresso",
@@ -125,7 +147,10 @@
     "exercises": "Exercícios",
     "history": "Histórico",
     "empty": "Registre seu primeiro treino para ver seu progresso aqui.",
-    "since": "{{value}} desde o início"
+    "since": "{{value}} desde o início",
+    "subtitle": "Desde {{date}}",
+    "subtitleEmpty": "Nenhum treino ainda",
+    "noRecords": "Sem registros ainda"
   },
   "exercise": {
     "muscles": "Músculos",
@@ -138,7 +163,8 @@
     },
     "history": "Histórico",
     "empty": "Nenhuma série registrada para este exercício ainda.",
-    "notFound": "Exercício não encontrado"
+    "notFound": "Exercício não encontrado",
+    "oneMore": "Faça mais um treino para ver o gráfico."
   },
   "settings": {
     "title": "Ajustes",
@@ -163,7 +189,12 @@
     "installText": "iPhone (Safari): Compartilhar → Adicionar à Tela de Início. Android (Chrome): menu ⋮ → Instalar app.",
     "about": "Sobre",
     "version": "Versão {{version}}",
-    "sourceCode": "Código-fonte"
+    "sourceCode": "Código-fonte",
+    "subtitle": "Idioma, tema, programa e backup",
+    "noBackup": "Nenhum backup ainda",
+    "backupDays_one": "Último backup: há {{count}} dia",
+    "backupDays_other": "Último backup: há {{count}} dias",
+    "backupToday": "Último backup: hoje"
   },
   "pwa": {
     "updateAvailable": "Uma nova versão está disponível.",

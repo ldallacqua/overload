@@ -35,17 +35,18 @@ Read [docs/domain.md](docs/domain.md) (training concepts and the progression alg
 
 ## Tech stack
 
-| Concern | Choice                                                                          |
-| ------- | ------------------------------------------------------------------------------- |
-| UI      | React 19 + TypeScript, Vite 8                                                   |
-| Styling | Tailwind CSS v4, shadcn/ui (Radix primitives, "nova" style), lucide-react       |
-| Routing | React Router (`createBrowserRouter`) — [src/app/router.tsx](src/app/router.tsx) |
-| Storage | Dexie (IndexedDB) + `useLiveQuery` — [src/db](src/db)                           |
-| i18n    | i18next + react-i18next, keys type-checked against `en.json`                    |
-| PWA     | vite-plugin-pwa (Workbox), icons generated from `public/logo.svg`               |
-| Charts  | Recharts through the shadcn `chart` component (lazy-loaded)                     |
-| Quality | Vitest + fake-indexeddb, oxlint, Prettier, GitHub Actions                       |
-| Hosting | GitHub Pages (static)                                                           |
+| Concern | Choice                                                                            |
+| ------- | --------------------------------------------------------------------------------- |
+| UI      | React 19 + TypeScript, Vite 8                                                     |
+| Styling | Tailwind CSS v4, shadcn/ui (Radix primitives, "nova" style), lucide-react         |
+| Routing | React Router (`createBrowserRouter`) — [src/app/router.tsx](src/app/router.tsx)   |
+| Storage | Dexie (IndexedDB) + `useLiveQuery` — [src/db](src/db)                             |
+| i18n    | i18next + react-i18next, keys type-checked against `en.json`                      |
+| PWA     | vite-plugin-pwa (Workbox), icons generated from `public/logo.svg`                 |
+| Motion  | Motion (`motion/react`) via `LazyMotion` — [src/lib/motion.ts](src/lib/motion.ts) |
+| Charts  | Recharts through the shadcn `chart` component (lazy-loaded)                       |
+| Quality | Vitest + fake-indexeddb, oxlint, Prettier, GitHub Actions                         |
+| Hosting | GitHub Pages (static)                                                             |
 
 Why these: [docs/decisions](docs/decisions).
 
@@ -84,7 +85,8 @@ public/logo.svg  Source for every app icon.
    (16 px, avoids iOS zoom). Respect safe areas (`env(safe-area-inset-*)`). Check light and dark themes.
 7. **UI kit.** Use shadcn/ui components and theme tokens (`bg-card`, `text-muted-foreground`, `text-primary`, …),
    not raw colors. `src/components/ui` is generated: add components with the CLI. The only local edit is
-   `sonner.tsx` importing `useTheme` from `@/hooks/use-theme`.
+   `sonner.tsx` importing `useTheme` from `@/hooks/use-theme`. Look and motion follow the design system,
+   [docs/design-system.md](docs/design-system.md) (tokens, surfaces, type, motion, gold only for progression).
 8. **Progression logic** lives in [src/domain/progression.ts](src/domain/progression.ts), is pure and fully
    tested. Behavior changes need tests and an update to [docs/domain.md](docs/domain.md).
 9. **React rules.** No impure calls during render (`Date.now()`, `new Date()`, `Math.random()`) — use
@@ -122,6 +124,7 @@ direction, motion, states, errors, accessibility and copy, and gives an honest c
 | Add a new training program    | [docs/how-to/add-a-program.md](docs/how-to/add-a-program.md)             |
 | Add a language                | [docs/how-to/add-a-language.md](docs/how-to/add-a-language.md)           |
 | Change the database schema    | [docs/how-to/change-the-database.md](docs/how-to/change-the-database.md) |
+| Change how something looks    | [docs/design-system.md](docs/design-system.md)                           |
 | Get a feature design-reviewed | [docs/design-review.md](docs/design-review.md)                           |
 | Record an architecture choice | [docs/decisions/README.md](docs/decisions/README.md)                     |
 | See what's planned            | [docs/roadmap.md](docs/roadmap.md)                                       |
@@ -155,5 +158,8 @@ Pushes to `main` deploy to GitHub Pages: **https://ldallacqua.github.io/overload
 - shadcn "nova" controls default to 28–36 px. Size every touch target explicitly: `className="h-11"` or
   `size-11` (see rule 6). The generated dialog close button is too small: use `showCloseButton={false}` and
   your own 44 px `DialogClose`.
-- Motion: put animations behind `motion-safe:`; motion tokens and the global "reduce motion" rule live in
-  [src/index.css](src/index.css). Buttons get pressed feedback from there, not per component.
+- Motion: JS animations use `m.*` from `motion/react` (never `motion.*`: `LazyMotion strict` throws) and the
+  curves, springs and variants in [src/lib/motion.ts](src/lib/motion.ts). Sections enter with
+  `Stagger`/`Reveal`. CSS animations go behind `motion-safe:`; CSS tokens and the global "reduce motion" rule
+  live in [src/index.css](src/index.css). Buttons get pressed feedback from there, not per component.
+- Skeletons: `<Skeleton className="shimmer animate-shimmer …" />` (the class replaces the default pulse).

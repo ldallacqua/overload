@@ -1,3 +1,4 @@
+import { LazyMotion, MotionConfig } from 'motion/react'
 import { type ReactNode, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -7,13 +8,25 @@ import { Toaster } from '@/components/ui/sonner'
 
 const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000
 
+const loadMotionFeatures = () => import('@/app/motion-features').then((module) => module.default)
+
 /** App-wide providers: theme, toasts, PWA updates. */
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider>
-      {children}
+      {/* "user": with reduced motion, transforms are skipped and only opacity animates. */}
+      {/* Animation features load in their own chunk; `strict` keeps the full `motion` out of the bundle. */}
+      <LazyMotion features={loadMotionFeatures} strict>
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      </LazyMotion>
       <ReloadPrompt />
-      <Toaster position="top-center" richColors />
+      {/* Bottom, above the tab bar: where the thumb and eyes already are. */}
+      <Toaster
+        position="bottom-center"
+        richColors
+        offset={{ bottom: 'calc(5.5rem + env(safe-area-inset-bottom))' }}
+        mobileOffset={{ bottom: 'calc(5.5rem + env(safe-area-inset-bottom))' }}
+      />
     </ThemeProvider>
   )
 }

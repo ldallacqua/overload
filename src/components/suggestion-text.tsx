@@ -32,7 +32,8 @@ export function SuggestionText({
     <p
       className={cn(
         'flex items-start gap-2 font-medium',
-        suggestion.reason === 'increase' && 'text-primary',
+        // Gold is reserved for progression.
+        suggestion.reason === 'increase' && 'text-gilded',
         className,
       )}
     >

@@ -29,7 +29,8 @@ and tells you when to increase the load. Data stays on your device. Available in
 2. **iPhone (Safari):** Share → _Add to Home Screen_. **Android (Chrome):** menu ⋮ → _Install app_.
 3. Open it from the home screen. It works without internet from now on.
 
-> Your data lives only on that phone/browser. Use **Settings → Export backup** from time to time.
+> Your data lives only on that phone/browser. Use **Settings → Export backup** from time to time — the
+> Today tab reminds you after 3 workouts without a backup.
 
 ## Development
 

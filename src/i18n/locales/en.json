@@ -47,7 +47,23 @@
     "exercises_one": "{{count}} exercise",
     "exercises_other": "{{count}} exercises",
     "sets_one": "{{count}} set",
-    "sets_other": "{{count}} sets"
+    "sets_other": "{{count}} sets",
+    "dayMissed": "Missed",
+    "dayPlanned": "Training day",
+    "backupTitle": "Back up your data",
+    "backupText_one": "{{count}} workout since your last backup. Your data lives only on this phone.",
+    "backupText_other": "{{count}} workouts since your last backup. Your data lives only on this phone.",
+    "backupNever_one": "{{count}} workout logged and no backup yet. Your data lives only on this phone.",
+    "backupNever_other": "{{count}} workouts logged and no backup yet. Your data lives only on this phone.",
+    "backupNow": "Back up now",
+    "later": "Not now",
+    "nextTime": "Next time, step up",
+    "stepUpWeight": "{{exercise}}: {{weight}} kg",
+    "stepUpHarder": "{{exercise}}: a harder variation or slower reps",
+    "statSets": "Sets",
+    "statMinutes": "Minutes",
+    "statVolume": "Volume",
+    "alsoToday": "Also today"
   },
   "session": {
     "warmup": "Warm-up",
@@ -85,8 +101,8 @@
     "setsProgress": "{{done}}/{{total}} sets",
     "finish": "Finish workout",
     "finishTitle": "Finish workout?",
-    "finishIncomplete": "You logged {{done}} of {{total}} sets. Progression will use what you logged.",
-    "finishAll": "All sets logged. Nice work!",
+    "finishIncomplete": "You logged {{done}} of {{total}} sets. The workout will be saved, and progression will use what you logged.",
+    "finishAll": "All sets logged. Your workout will be saved.",
     "finishConfirm": "Finish",
     "finished": "Workout saved. Great job!",
     "discard": "Discard workout",
@@ -99,7 +115,12 @@
     "completedOn": "Completed on {{date}}",
     "minutes": "{{count}} min",
     "notFound": "Workout not found",
-    "howTo": "How to do it"
+    "howTo": "How to do it",
+    "edit": "Edit sets",
+    "doneEditing": "Done editing",
+    "skipped": "Not done",
+    "deleteWorkout": "Delete workout",
+    "firstTimeTip": "New today: {{exercises}}. Pick a load you can lift for the goal reps with 2–3 to spare."
   },
   "rest": {
     "title": "Rest",
@@ -109,14 +130,15 @@
   },
   "program": {
     "title": "Program",
-    "schedule": "Schedule",
     "startThis": "Start this workout",
     "howItWorksTitle": "How load progression works",
     "howItWorks1": "Each exercise has a rep range, like 10–12. Keep the same load and add reps until every set reaches the top of the range.",
     "howItWorks2": "Then the app suggests the next load up, and you start again from the bottom of the range. If every set falls below the range, it suggests going down.",
     "howItWorks3": "Leave 2–3 reps in reserve: end each set feeling you could do a couple more with good form.",
     "safetyTitle": "Before you start",
-    "safetyText": "If you have a health condition or have been inactive for a long time, talk to a doctor first. Stop any exercise that causes sharp pain — muscle burn is fine."
+    "safetyText": "If you have a health condition or have been inactive for a long time, talk to a doctor first. Stop any exercise that causes sharp pain — muscle burn is fine.",
+    "about": "About this program",
+    "schedule": "Weekly schedule"
   },
   "progress": {
     "title": "Progress",
@@ -125,7 +147,10 @@
     "exercises": "Exercises",
     "history": "History",
     "empty": "Log your first workout to see your progress here.",
-    "since": "{{value}} since the start"
+    "since": "{{value}} since the start",
+    "subtitle": "Since {{date}}",
+    "subtitleEmpty": "No workouts yet",
+    "noRecords": "Not logged yet"
   },
   "exercise": {
     "muscles": "Muscles",
@@ -138,7 +163,8 @@
     },
     "history": "History",
     "empty": "No sets logged for this exercise yet.",
-    "notFound": "Exercise not found"
+    "notFound": "Exercise not found",
+    "oneMore": "Log one more workout to see the chart."
   },
   "settings": {
     "title": "Settings",
@@ -163,7 +189,12 @@
     "installText": "iPhone (Safari): Share → Add to Home Screen. Android (Chrome): menu ⋮ → Install app.",
     "about": "About",
     "version": "Version {{version}}",
-    "sourceCode": "Source code"
+    "sourceCode": "Source code",
+    "subtitle": "Language, theme, program and backup",
+    "noBackup": "No backup yet",
+    "backupDays_one": "Last backup: {{count}} day ago",
+    "backupDays_other": "Last backup: {{count}} days ago",
+    "backupToday": "Last backup: today"
   },
   "pwa": {
     "updateAvailable": "A new version is available.",

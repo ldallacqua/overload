@@ -1,5 +1,6 @@
 import { CircleCheck, Info } from 'lucide-react'
 import { useEffect, useEffectEvent, useMemo, useRef } from 'react'
+import { m } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { ExerciseInfoDialog } from '@/components/exercise-info-dialog'
 import { PrescriptionText } from '@/components/prescription-text'
@@ -15,6 +16,7 @@ import type { ExercisePrescription, PerformedSet } from '@/domain/types'
 import { useLastPerformance } from '@/hooks/use-data'
 import { exerciseName } from '@/i18n/names'
 import { formatSets } from '@/lib/format'
+import { bouncy, spring } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 interface ExerciseLoggerProps {
@@ -76,7 +78,11 @@ export function ExerciseLogger({
   return (
     <Card
       size="sm"
-      className={cn('motion-safe:transition-shadow motion-safe:duration-300', complete && 'ring-primary/50')}
+      className={cn(
+        'motion-safe:transition-[box-shadow] motion-safe:duration-500',
+        // Done: the card is outlined in brand color and glows softly.
+        complete && 'shadow-glow ring-2 ring-primary/60',
+      )}
     >
       <CardHeader>
         <CardTitle className="text-base">
@@ -99,29 +105,48 @@ export function ExerciseLogger({
           <PrescriptionText prescription={prescription} />
         </CardDescription>
         <CardAction>
-          <Badge variant={complete ? 'default' : 'secondary'} className="tabular-nums">
-            {complete && <CircleCheck aria-hidden />}
-            {sets.length}/{prescription.sets}
+          <Badge variant={complete ? 'default' : 'secondary'} className="overflow-hidden tabular-nums">
+            {complete && (
+              <m.span
+                initial={{ scale: 0, rotate: -90 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={bouncy}
+              >
+                <CircleCheck aria-hidden />
+              </m.span>
+            )}
+            {/* The count rolls up when a set is logged (one flex item, so no gap before the slash). */}
+            <span>
+              <m.span
+                key={sets.length}
+                className="inline-block"
+                initial={{ y: 10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={spring}
+              >
+                {sets.length}
+              </m.span>
+              /{prescription.sets}
+            </span>
           </Badge>
         </CardAction>
       </CardHeader>
       <CardContent className="space-y-3">
-        {last !== undefined && (
+        {/* First time (no history): the session shows the guidance once, at the top. */}
+        {last && (
           <div className="space-y-1 rounded-lg bg-muted/60 p-3">
-            {last && (
-              <p className="text-muted-foreground">
-                {t('session.lastTime')}:{' '}
-                <span className="text-foreground tabular-nums">
-                  {formatSets(exercise.kind, last.sets, i18n.language)}
-                </span>
-              </p>
-            )}
+            <p className="text-muted-foreground">
+              {t('session.lastTime')}:{' '}
+              <span className="text-foreground tabular-nums">
+                {formatSets(exercise.kind, last.sets, i18n.language)}
+              </span>
+            </p>
             <SuggestionText kind={exercise.kind} suggestion={suggestion} />
           </div>
         )}
-        <div className="space-y-1">
+        <div className="@container space-y-1">
           <div className="flex items-center gap-2 px-1 text-xs text-muted-foreground" aria-hidden>
-            <span className="w-6" />
+            <span className="w-6 @max-[15rem]:hidden" />
             {exercise.kind === 'weighted' && (
               <>
                 <span className="flex-1 text-center">{t('common.kg')}</span>
@@ -133,7 +158,7 @@ export function ExerciseLogger({
               {exercise.kind === 'timed' ? t('session.seconds') : t('session.reps')} ·{' '}
               {t('session.goal', { goal: suggestion.goal })}
             </span>
-            <span className="w-11" />
+            <span className="w-11 @max-[15rem]:hidden" />
           </div>
           {Array.from({ length: prescription.sets }, (_, index) => (
             <SetRow

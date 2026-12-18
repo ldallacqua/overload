@@ -5,6 +5,7 @@ import {
   getCompletedSessions,
   getExerciseHistory,
   getLastPerformance,
+  getLoggedExerciseIds,
   getSessionSets,
   getSessionsBetween,
 } from '@/db/sessions'
@@ -43,6 +44,11 @@ export function useExerciseHistory(exerciseId: string) {
 
 export function useSessionsBetween(from: number, to: number) {
   return useLiveQuery(() => getSessionsBetween(from, to), [from, to])
+}
+
+/** Exercises with at least one completed session: to spot first-timers and sort lists. */
+export function useLoggedExerciseIds() {
+  return useLiveQuery(() => getLoggedExerciseIds())
 }
 
 export function useCompletedSessions() {

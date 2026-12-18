@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  countDistinctDays,
   getNextScheduledDay,
   getScheduledWorkoutId,
   getTrainingWeekdays,
@@ -20,6 +21,16 @@ const monday = new Date(2026, 11, 14, 9, 30)
 const wednesday = new Date(2026, 11, 16, 18, 0)
 const saturday = new Date(2026, 11, 19, 10, 0)
 const sunday = new Date(2026, 11, 20, 23, 59)
+
+describe('countDistinctDays', () => {
+  it('counts two workouts on the same day once', () => {
+    const morning = new Date(2026, 11, 18, 7).getTime()
+    const evening = new Date(2026, 11, 18, 21).getTime()
+    const nextDay = new Date(2026, 11, 19, 7).getTime()
+    expect(countDistinctDays([morning, evening, nextDay])).toBe(2)
+    expect(countDistinctDays([])).toBe(0)
+  })
+})
 
 describe('schedule', () => {
   it('maps weekdays to workouts', () => {
