@@ -26,5 +26,6 @@ dist-ssr
 # PWA dev build
 dev-dist
 
-# Local AI-tool state (instructions live in AGENTS.md)
-.claude/
+# Local AI-tool state (instructions live in AGENTS.md). Shared agent pointers in .claude/agents are kept.
+.claude/*
+!.claude/agents/

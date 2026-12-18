@@ -47,17 +47,20 @@ More commands, the architecture rules and conventions are in **[AGENTS.md](AGENT
 This repository is set up to be worked on by any AI coding agent. Point your agent at the repo: it will find
 [AGENTS.md](AGENTS.md) (tool-specific files such as `CLAUDE.md`, `GEMINI.md` and
 `.github/copilot-instructions.md` all point there). Type checks, tests and CI enforce the important rules.
+Every new feature also gets one design review by an AI agent acting as a UI/UX and art-direction specialist
+([docs/design-review.md](docs/design-review.md)).
 
 ## Documentation
 
-| Doc                                          | What's inside                                      |
-| -------------------------------------------- | -------------------------------------------------- |
-| [AGENTS.md](AGENTS.md)                       | How to work on the project (humans and AI agents)  |
-| [docs/domain.md](docs/domain.md)             | Training concepts, the program, progression rules  |
-| [docs/architecture.md](docs/architecture.md) | Layers, storage, routing, i18n, PWA, deployment    |
-| [docs/how-to](docs/how-to)                   | Add an exercise, a program, a language; DB changes |
-| [docs/decisions](docs/decisions)             | Architecture decision records                      |
-| [docs/roadmap.md](docs/roadmap.md)           | What's next                                        |
+| Doc                                            | What's inside                                      |
+| ---------------------------------------------- | -------------------------------------------------- |
+| [AGENTS.md](AGENTS.md)                         | How to work on the project (humans and AI agents)  |
+| [docs/domain.md](docs/domain.md)               | Training concepts, the program, progression rules  |
+| [docs/architecture.md](docs/architecture.md)   | Layers, storage, routing, i18n, PWA, deployment    |
+| [docs/how-to](docs/how-to)                     | Add an exercise, a program, a language; DB changes |
+| [docs/design-review.md](docs/design-review.md) | The design review every new feature gets           |
+| [docs/decisions](docs/decisions)               | Architecture decision records                      |
+| [docs/roadmap.md](docs/roadmap.md)             | What's next                                        |
 
 ## Tech stack
 

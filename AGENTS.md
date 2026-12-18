@@ -2,7 +2,7 @@
 
 Instructions for **any** AI coding agent (Claude Code, Codex, Cursor, Copilot, Gemini CLI, Aider, Windsurf, Jules, …)
 and for humans. This file is the single source of truth. Tool-specific files (`CLAUDE.md`, `GEMINI.md`,
-`.github/copilot-instructions.md`) only point here — never put rules in them.
+`.github/copilot-instructions.md`, `.claude/agents/*`) only point here or to `docs/` — never put rules in them.
 
 ## Project
 
@@ -90,6 +90,19 @@ public/logo.svg  Source for every app icon.
 9. **React rules.** No impure calls during render (`Date.now()`, `new Date()`, `Math.random()`) — use
    `useNow()`. Hooks before early returns. oxlint enforces these.
 
+## Design review (every new feature)
+
+Every new feature is reviewed by **one** AI agent acting as a UI/UX, motion and art-direction specialist
+before it is done. It reviews everything the user sees and feels: flow, layout, typography, color, art
+direction, motion, states, errors, accessibility and copy, and gives an honest critique.
+
+- **Only one reviewer agent per feature, one pass.** Never run reviewers in parallel or one per screen; the
+  reviewer starts no agents of its own. This keeps usage limits in check. To recheck, continue the same one.
+- The reviewer is read-only and reports findings by severity. You fix every blocker and major.
+- No sub-agents in your tool? Do the review yourself as a separate step, in the reviewer role, before fixing.
+- Brief, prompt to start it and report format: [docs/design-review.md](docs/design-review.md). In Claude Code,
+  use the `design-reviewer` agent, which loads that brief.
+
 ## Conventions
 
 - File names: `kebab-case.ts(x)`. Components: `PascalCase`, named exports (no default exports).
@@ -109,6 +122,7 @@ public/logo.svg  Source for every app icon.
 | Add a new training program    | [docs/how-to/add-a-program.md](docs/how-to/add-a-program.md)             |
 | Add a language                | [docs/how-to/add-a-language.md](docs/how-to/add-a-language.md)           |
 | Change the database schema    | [docs/how-to/change-the-database.md](docs/how-to/change-the-database.md) |
+| Get a feature design-reviewed | [docs/design-review.md](docs/design-review.md)                           |
 | Record an architecture choice | [docs/decisions/README.md](docs/decisions/README.md)                     |
 | See what's planned            | [docs/roadmap.md](docs/roadmap.md)                                       |
 
@@ -118,6 +132,8 @@ public/logo.svg  Source for every app icon.
 - [ ] New/changed logic has tests.
 - [ ] Every new UI string exists in every locale.
 - [ ] UI changes checked at 375 × 812, light and dark.
+- [ ] New feature: design review by one reviewer agent ([docs/design-review.md](docs/design-review.md)); every
+      blocker and major fixed.
 - [ ] Docs updated (`AGENTS.md`, `docs/*`) when behavior, structure or conventions change.
 - [ ] No stored id renamed, no existing Dexie version edited.
 
