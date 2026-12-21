@@ -84,12 +84,16 @@ harder variation, or added load).
 ### In the UI
 
 - The workout screen shows "Last time" and the suggestion for every exercise with history. Exercises without
-  history (`first-time`) get one guidance card at the top of the workout instead of the same text on each card.
+  history (`first-time`) get one guidance card at the top of the workout instead of the same text on each card,
+  plus, for loaded exercises, a conservative **starting load** on their own card (`startLoadKg` in the catalog:
+  "To start: 4–8 kg per dumbbell"). The load column says how to read the number: **per dumbbell** for
+  dumbbells, **total** (bar plus plates) for barbells.
   The **load** is pre-filled (the
   suggestion, or the load of the previous set in this session if the user changed it): it is the plan. The
   **reps** (or seconds) are never pre-filled (the goal is shown in the column header): they are the result, and
   progression is only as good as what was really done. Logging a set without them explains what's missing.
-- The exercise screen leads with the next suggestion (the load, or the goal without load, in large type), then
+- The exercise screen leads with the next suggestion (the load, the starting range before the first log, or the
+  goal without load, in large type), then
   a chart of the session metric (`src/domain/stats.ts`: heaviest load / best set / longest hold) once there
   are two sessions (one session shows the value), and the full history.
 - Once today's workout is finished, Today shows a summary: sets done, duration and the exercises whose

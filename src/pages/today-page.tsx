@@ -1,8 +1,9 @@
 import { ArrowUpRight, ChevronRight, CircleCheck, Coffee, Play, TrendingUp } from 'lucide-react'
-import { m } from 'motion/react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { BackupNudge } from '@/components/backup-nudge'
+import { WelcomeCard } from '@/components/welcome-card'
 import { PageHeader } from '@/components/page-header'
 import { ProgressRing } from '@/components/progress-ring'
 import { Reveal, Stagger } from '@/components/reveal'
@@ -29,10 +30,11 @@ import {
 import { countSets } from '@/domain/stats'
 import { useActiveProgram } from '@/hooks/use-active-program'
 import { useActiveSession, useSessionSets, useSessionsBetween } from '@/hooks/use-data'
+import { useWelcome } from '@/hooks/use-welcome'
 import { useNow } from '@/hooks/use-now'
 import { exerciseName, workoutText } from '@/i18n/names'
 import { formatDuration, formatLongDate, formatNumber, formatTime, formatWeekday } from '@/lib/format'
-import { item, stagger } from '@/lib/motion'
+import { EASE_OUT_EXPO, item, stagger } from '@/lib/motion'
 
 export function TodayPage() {
   const { t, i18n } = useTranslation()
@@ -63,6 +65,8 @@ export function TodayPage() {
   const next = getNextScheduledDay(program, today)
   const nextWorkoutName = next ? workoutText(t, program.id, next.workoutId) : undefined
   const otherWorkouts = program.workouts.filter((workout) => workout.id !== todayWorkout?.id)
+  const welcome = useWelcome()
+  const reduceMotion = useReducedMotion()
   const header = <PageHeader title={t('today.title')} subtitle={formatLongDate(today, i18n.language)} />
 
   // Until the database answers, show the shape of the page: never a wrong "not done yet" state.
@@ -80,6 +84,27 @@ export function TodayPage() {
     <div>
       {header}
       <Stagger className="space-y-4">
+        {/* First use: what the app does, once. It collapses away when dismissed, and steps aside while a
+            workout is in progress, which is then the one thing that matters on Today. */}
+        <AnimatePresence>
+          {welcome.show && !activeSession && (
+            <m.div
+              key="welcome"
+              className="overflow-hidden"
+              variants={item}
+              initial="hidden"
+              animate="show"
+              // Height is not a transform, so reduced motion doesn't stop it on its own: fade out instead.
+              exit={
+                reduceMotion
+                  ? { opacity: 0, transition: { duration: 0.15 } }
+                  : { opacity: 0, height: 0, transition: { duration: 0.3, ease: EASE_OUT_EXPO } }
+              }
+            >
+              <WelcomeCard onDismiss={welcome.dismiss} />
+            </m.div>
+          )}
+        </AnimatePresence>
         {activeSession && (
           <Reveal>
             <Card className="ring-2 ring-primary">

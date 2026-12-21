@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { EXERCISES, isExerciseId } from '@/data/exercises'
+import type { ExerciseDefinition } from '@/domain/types'
 import { DEFAULT_PROGRAM_ID, getProgram, PROGRAMS } from './index'
 
 const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
 describe('exercise catalog', () => {
-  it.each(Object.entries(EXERCISES))('%s is valid', (id, exercise) => {
+  it.each(Object.entries(EXERCISES))('%s is valid', (id, exercise: ExerciseDefinition) => {
     expect(id).toMatch(KEBAB_CASE)
     expect(exercise.muscles.length).toBeGreaterThan(0)
     if (exercise.kind === 'weighted') {
       expect(exercise.loadIncrementKg, `${id} needs loadIncrementKg`).toBeGreaterThan(0)
+    }
+    if (exercise.startLoadKg) {
+      expect(exercise.kind, `${id}: only weighted exercises have a starting load`).toBe('weighted')
+      expect(exercise.startLoadKg.min).toBeGreaterThan(0)
+      expect(exercise.startLoadKg.max).toBeGreaterThanOrEqual(exercise.startLoadKg.min)
     }
   })
 })
@@ -30,9 +36,10 @@ describe('programs', () => {
     expect(program).toBeDefined()
     for (const workout of program?.workouts ?? []) {
       for (const item of workout.exercises) {
-        expect(['dumbbell', 'barbell', 'bodyweight'], item.exerciseId).toContain(
-          EXERCISES[item.exerciseId].equipment,
-        )
+        const exercise: ExerciseDefinition = EXERCISES[item.exerciseId]
+        expect(['dumbbell', 'barbell', 'bodyweight'], item.exerciseId).toContain(exercise.equipment)
+        // Beginners get a starting load for every loaded exercise (see StartLoadHint).
+        if (exercise.kind === 'weighted') expect(exercise.startLoadKg, item.exerciseId).toBeDefined()
       }
     }
   })

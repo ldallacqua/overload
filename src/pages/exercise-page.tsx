@@ -6,16 +6,16 @@ import { AnimatedNumber } from '@/components/animated-number'
 import { ExerciseTags } from '@/components/exercise-info-dialog'
 import { PageHeader } from '@/components/page-header'
 import { PrescriptionText } from '@/components/prescription-text'
+import { useLoadRange } from '@/hooks/use-load-range'
 import { SuggestionText } from '@/components/suggestion-text'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { type ExerciseId, getExercise, isExerciseId } from '@/data/exercises'
 import { type Suggestion, suggestNext } from '@/domain/progression'
 import { sessionMetric } from '@/domain/stats'
-import type { ExerciseKind } from '@/domain/types'
 import { useActiveProgram } from '@/hooks/use-active-program'
 import { useExerciseHistory } from '@/hooks/use-data'
-import { exerciseCues, exerciseName, workoutText } from '@/i18n/names'
+import { exerciseCues, exerciseName, loadUnit, workoutText } from '@/i18n/names'
 import { formatLongDate, formatNumber, formatSets } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { NotFoundPage } from '@/pages/not-found-page'
@@ -42,7 +42,7 @@ function ExerciseDetails({ exerciseId }: { exerciseId: ExerciseId }) {
     .find((item) => item.exerciseId === exerciseId)
   const suggestion =
     prescription && history ? suggestNext(exercise, prescription, history[0]?.sets ?? []) : undefined
-  const unit = useUnit(exercise.kind)
+  const unit = useUnit(exerciseId)
   const latestMetric = history?.[0] ? sessionMetric(exercise.kind, history[0].sets) : undefined
 
   return (
@@ -60,8 +60,13 @@ function ExerciseDetails({ exerciseId }: { exerciseId: ExerciseId }) {
         <Card size="sm">
           <CardHeader className="gap-1">
             <CardDescription className="eyebrow">{t('exercise.next')}</CardDescription>
-            <Headline kind={exercise.kind} suggestion={suggestion} unit={unit} />
-            <SuggestionText kind={exercise.kind} suggestion={suggestion} className="text-sm" />
+            <Headline exerciseId={exerciseId} suggestion={suggestion} unit={unit} />
+            {/* Under a starting range, "choose any load" would contradict the number above it. */}
+            {suggestion.reason === 'first-time' && exercise.kind === 'weighted' && exercise.startLoadKg ? (
+              <p className="text-sm font-medium">{t('exercise.startTip')}</p>
+            ) : (
+              <SuggestionText kind={exercise.kind} suggestion={suggestion} className="text-sm" />
+            )}
           </CardHeader>
         </Card>
       )}
@@ -128,8 +133,26 @@ function ExerciseDetails({ exerciseId }: { exerciseId: ExerciseId }) {
 }
 
 /** The number to aim for next time: the load, or the reps/seconds goal without load. */
-function Headline({ kind, suggestion, unit }: { kind: ExerciseKind; suggestion: Suggestion; unit: string }) {
+function Headline({
+  exerciseId,
+  suggestion,
+  unit,
+}: {
+  exerciseId: ExerciseId
+  suggestion: Suggestion
+  unit: string
+}) {
   const { i18n } = useTranslation()
+  const { kind } = getExercise(exerciseId)
+  const startRange = useLoadRange(exerciseId)
+  // Before the first log, a weighted exercise shows a conservative range to start from.
+  if (kind === 'weighted' && suggestion.reason === 'first-time' && startRange) {
+    return (
+      <p className="numeral text-5xl">
+        {startRange} <span className="text-2xl text-muted-foreground">{unit}</span>
+      </p>
+    )
+  }
   const value = kind === 'weighted' ? suggestion.weightKg : suggestion.goal
   if (value === undefined) return null
   return (
@@ -145,7 +168,8 @@ function Headline({ kind, suggestion, unit }: { kind: ExerciseKind; suggestion: 
   )
 }
 
-function useUnit(kind: ExerciseKind): string {
+function useUnit(exerciseId: ExerciseId): string {
   const { t } = useTranslation()
-  return kind === 'weighted' ? t('common.kg') : kind === 'timed' ? t('common.sec') : t('common.reps')
+  const { kind, equipment } = getExercise(exerciseId)
+  return kind === 'weighted' ? loadUnit(t, equipment) : kind === 'timed' ? t('common.sec') : t('common.reps')
 }

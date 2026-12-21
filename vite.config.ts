@@ -26,7 +26,8 @@ export default defineConfig({
         injectThemeColor: false, // index.html + ThemeColorMeta handle it
       },
       manifest: {
-        name: 'Overload — Workout tracker',
+        // Language-neutral: the manifest can't follow the app's language.
+        name: 'Overload',
         short_name: 'Overload',
         description: 'Your workouts and load progression. Works offline.',
         lang: 'en',
@@ -34,8 +35,9 @@ export default defineConfig({
         scope: base,
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#047857',
-        background_color: '#0a0a0a',
+        // Splash and title bar use the dark surface, which matches the icon.
+        theme_color: '#070e0c',
+        background_color: '#070e0c',
         categories: ['health', 'fitness', 'sports'],
       },
       workbox: {

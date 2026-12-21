@@ -21,7 +21,7 @@ import { countSets } from '@/domain/stats'
 import { useLoggedExerciseIds, useSession, useSessionSets } from '@/hooks/use-data'
 import { useNow } from '@/hooks/use-now'
 import { useWakeLock } from '@/hooks/use-wake-lock'
-import { exerciseName, programText, workoutText } from '@/i18n/names'
+import { programText, workoutText } from '@/i18n/names'
 import { formatDuration, formatShortDate } from '@/lib/format'
 import { EASE_OUT_EXPO, scrollBehavior, softSpring } from '@/lib/motion'
 import { NotFoundPage } from '@/pages/not-found-page'
@@ -204,12 +204,9 @@ export function SessionPage() {
                   <CardDescription>{programText(t, session.programId, 'warmup')}</CardDescription>
                   {newExercises.length > 0 && (
                     <p className="mt-2 flex items-start gap-2 border-t pt-2 text-sm text-muted-foreground">
-                      <Sparkles className="mt-0.5 size-4 shrink-0 text-gilded" aria-hidden />
-                      {t('session.firstTimeTip', {
-                        exercises: new Intl.ListFormat(i18n.language).format(
-                          newExercises.map((id) => exerciseName(t, id)),
-                        ),
-                      })}
+                      <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                      {/* The rule once; each new loaded exercise shows its own starting load. */}
+                      {t('session.firstTimeTip')}
                     </p>
                   )}
                 </CardHeader>

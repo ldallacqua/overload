@@ -2,7 +2,8 @@ import { type ReactNode, useCallback, useEffect, useMemo, useState, useSyncExter
 import { type Theme, THEME_STORAGE_KEY, ThemeContext } from '@/hooks/use-theme'
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
-const THEME_COLORS = { light: '#ffffff', dark: '#0a0a0a' } as const
+// The page background of each theme (--background in index.css), so the status bar blends in.
+const THEME_COLORS = { light: '#f1efe9', dark: '#070e0c' } as const
 
 function subscribeToSystemTheme(onChange: () => void) {
   const media = window.matchMedia(DARK_QUERY)

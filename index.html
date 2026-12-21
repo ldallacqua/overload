@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Overload</title>
     <meta name="description" content="Your workouts and load progression. Works offline." />
-    <meta name="theme-color" content="#ffffff" />
+    <!-- The page background of the theme; ThemeProvider keeps it in sync when the theme changes. -->
+    <meta name="theme-color" content="#f1efe9" />
     <meta name="color-scheme" content="light dark" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -18,6 +19,7 @@
         var dark =
           theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.classList.toggle('dark', dark)
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#070e0c')
       } catch (e) {}
     </script>
     <!-- Icon links are injected at build time by vite-plugin-pwa (pwa-assets.config.ts). -->

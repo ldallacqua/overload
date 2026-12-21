@@ -39,6 +39,11 @@ export interface ExerciseDefinition {
   loadIncrementKg?: number
   /** Reps or seconds are counted per side (e.g. one-arm row, side plank). */
   unilateral?: boolean
+  /**
+   * Suggested first load for a beginner, in kg: per dumbbell for dumbbells, the total (bar plus plates)
+   * for barbells. Shown until the exercise is first logged. Left out for machines, whose stacks vary.
+   */
+  startLoadKg?: Range
 }
 
 /** Inclusive numeric range, e.g. 10–12 reps or 20–40 seconds. */

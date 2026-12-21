@@ -8,13 +8,17 @@
      equipment: 'cable',        // 'machine' | 'cable' | 'dumbbell' | 'barbell' | 'bodyweight'
      muscles: ['shoulders', 'back'],
      loadIncrementKg: 2.5,      // required for weighted exercises
+     startLoadKg: { min: 5, max: 10 }, // optional: beginner's first load (skip for machines and cables)
      // unilateral: true,       // reps/seconds counted per side
    },
    ```
 
    - The id is **kebab-case and permanent**: it is stored in users' databases. Never rename or delete an id
      that may have been logged; add a new one instead.
-   - For dumbbells, `loadIncrementKg` is per dumbbell.
+   - For dumbbells, `loadIncrementKg` and `startLoadKg` are per dumbbell; for barbells they are the total
+     (bar plus plates). The UI labels the load accordingly ("kg per dumbbell", "kg total").
+   - `startLoadKg` is shown until the exercise is first logged. Every weighted exercise in the default
+     (free-weights) program needs one; a test checks it.
 
 2. **Texts** — add `exercises.<id>.name` and `exercises.<id>.cues` (2–3 short sentences on how to do it
    safely) to **every** file in [`src/i18n/locales`](../../src/i18n/locales). A new muscle or equipment value

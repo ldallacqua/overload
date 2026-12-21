@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next'
 import type { ExerciseId } from '@/data/exercises'
+import type { Equipment } from '@/domain/types'
 
 /**
  * Helpers for translation keys built from data ids.
@@ -21,6 +22,16 @@ export function exerciseName(t: TFunction, id: ExerciseId): string {
 
 export function exerciseCues(t: TFunction, id: ExerciseId): string {
   return t(`exercises.${id}.cues`)
+}
+
+/**
+ * The load unit as it should be read: per dumbbell, the bar's total, or plain kg. `long` spells out what a
+ * barbell total includes, where there is room (hints, screen readers).
+ */
+export function loadUnit(t: TFunction, equipment: Equipment, length: 'short' | 'long' = 'short'): string {
+  if (equipment === 'dumbbell') return t('common.kgPerDumbbell')
+  if (equipment === 'barbell') return length === 'long' ? t('common.kgTotalLong') : t('common.kgTotal')
+  return t('common.kg')
 }
 
 export function programText(

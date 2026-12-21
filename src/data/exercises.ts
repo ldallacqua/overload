@@ -20,6 +20,7 @@ export const EXERCISES = {
     equipment: 'dumbbell',
     muscles: ['quads', 'glutes', 'core'],
     loadIncrementKg: 2,
+    startLoadKg: { min: 6, max: 10 },
   },
   'leg-extension': {
     kind: 'weighted',
@@ -38,6 +39,7 @@ export const EXERCISES = {
     equipment: 'dumbbell',
     muscles: ['hamstrings', 'glutes', 'back'],
     loadIncrementKg: 2,
+    startLoadKg: { min: 4, max: 8 },
   },
   'glute-bridge': {
     kind: 'weighted',
@@ -51,12 +53,14 @@ export const EXERCISES = {
     muscles: ['quads', 'glutes'],
     loadIncrementKg: 1,
     unilateral: true,
+    startLoadKg: { min: 2, max: 4 },
   },
   'dumbbell-sumo-squat': {
     kind: 'weighted',
     equipment: 'dumbbell',
     muscles: ['glutes', 'quads'],
     loadIncrementKg: 2,
+    startLoadKg: { min: 6, max: 10 },
   },
 
   // Upper body — push
@@ -71,12 +75,14 @@ export const EXERCISES = {
     equipment: 'dumbbell',
     muscles: ['chest', 'triceps', 'shoulders'],
     loadIncrementKg: 1,
+    startLoadKg: { min: 4, max: 8 },
   },
   'incline-dumbbell-press': {
     kind: 'weighted',
     equipment: 'dumbbell',
     muscles: ['chest', 'shoulders', 'triceps'],
     loadIncrementKg: 1,
+    startLoadKg: { min: 4, max: 6 },
   },
   'incline-push-up': {
     kind: 'bodyweight',
@@ -88,12 +94,14 @@ export const EXERCISES = {
     equipment: 'dumbbell',
     muscles: ['shoulders', 'triceps'],
     loadIncrementKg: 1,
+    startLoadKg: { min: 3, max: 5 },
   },
   'dumbbell-lateral-raise': {
     kind: 'weighted',
     equipment: 'dumbbell',
     muscles: ['shoulders'],
     loadIncrementKg: 1,
+    startLoadKg: { min: 1, max: 3 },
   },
   'cable-triceps-pushdown': {
     kind: 'weighted',
@@ -107,6 +115,7 @@ export const EXERCISES = {
     equipment: 'barbell',
     muscles: ['triceps'],
     loadIncrementKg: 2,
+    startLoadKg: { min: 8, max: 10 },
   },
 
   // Upper body — pull
@@ -128,24 +137,28 @@ export const EXERCISES = {
     muscles: ['back', 'biceps'],
     loadIncrementKg: 2,
     unilateral: true,
+    startLoadKg: { min: 6, max: 10 },
   },
   'chest-supported-dumbbell-row': {
     kind: 'weighted',
     equipment: 'dumbbell',
     muscles: ['back', 'biceps'],
     loadIncrementKg: 1,
+    startLoadKg: { min: 4, max: 8 },
   },
   'dumbbell-biceps-curl': {
     kind: 'weighted',
     equipment: 'dumbbell',
     muscles: ['biceps'],
     loadIncrementKg: 1,
+    startLoadKg: { min: 3, max: 6 },
   },
   'ez-bar-curl': {
     kind: 'weighted',
     equipment: 'barbell',
     muscles: ['biceps'],
     loadIncrementKg: 2,
+    startLoadKg: { min: 8, max: 12 },
   },
 
   // Core

@@ -1,5 +1,7 @@
 import { ShieldAlert, TrendingUp } from 'lucide-react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router'
 import { PageHeader } from '@/components/page-header'
 import { Reveal, Stagger } from '@/components/reveal'
 import { WorkoutCard } from '@/components/workout-card'
@@ -12,6 +14,7 @@ import { useActiveSession } from '@/hooks/use-data'
 import { useNow } from '@/hooks/use-now'
 import { programText } from '@/i18n/names'
 import { formatWeekday } from '@/lib/format'
+import { scrollBehavior } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 const WEEK: readonly Weekday[] = [1, 2, 3, 4, 5, 6, 0]
@@ -26,6 +29,13 @@ export function ProgramPage() {
   const { program } = useActiveProgram()
   const activeSession = useActiveSession()
   const now = useNow(60_000)
+  const { hash } = useLocation()
+  // Linked from the welcome card (#progression). The page mounts after the route transition, so the
+  // router's own hash scrolling has nothing to find yet: scroll once the target exists.
+  useEffect(() => {
+    if (!hash) return
+    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+  }, [hash])
   const trainingDays = getTrainingWeekdays(program)
   const todayWorkoutId = getScheduledWorkoutId(program, new Date(now))
 
@@ -89,7 +99,7 @@ export function ProgramPage() {
         ))}
 
         <Reveal>
-          <Card size="sm">
+          <Card size="sm" id="progression" className="scroll-mt-4">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="size-4 text-gilded" aria-hidden />

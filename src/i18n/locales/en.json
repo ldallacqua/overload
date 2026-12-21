@@ -21,7 +21,10 @@
     "reps": "reps",
     "error": "Something went wrong.",
     "reload": "Reload",
-    "close": "Close"
+    "close": "Close",
+    "kgPerDumbbell": "kg per dumbbell",
+    "kgTotal": "kg total",
+    "kgTotalLong": "kg in total (bar + plates)"
   },
   "prescription": {
     "reps": "{{sets}} × {{min}}–{{max}} reps",
@@ -120,7 +123,8 @@
     "doneEditing": "Done editing",
     "skipped": "Not done",
     "deleteWorkout": "Delete workout",
-    "firstTimeTip": "New today: {{exercises}}. Pick a load you can lift for the goal reps with 2–3 to spare."
+    "firstTimeTip": "New exercises: pick a load you can lift for the goal reps with 2–3 to spare. Too easy? Go heavier on the next set.",
+    "startLoad": "To start: {{range}} {{unit}}"
   },
   "rest": {
     "title": "Rest",
@@ -164,7 +168,8 @@
     "history": "History",
     "empty": "No sets logged for this exercise yet.",
     "notFound": "Exercise not found",
-    "oneMore": "Log one more workout to see the chart."
+    "oneMore": "Log one more workout to see the chart.",
+    "startTip": "First time: start at the low end and adjust until you have 2–3 reps to spare."
   },
   "settings": {
     "title": "Settings",
@@ -361,5 +366,11 @@
         }
       }
     }
+  },
+  "welcome": {
+    "eyebrow": "Welcome to Overload",
+    "text": "Follow the workout of the day and log every set: the app tells you when to go heavier. Everything stays on this phone.",
+    "progressionLink": "How progression works",
+    "dismiss": "Got it"
   }
 }

@@ -21,7 +21,10 @@
     "reps": "reps",
     "error": "Algo deu errado.",
     "reload": "Recarregar",
-    "close": "Fechar"
+    "close": "Fechar",
+    "kgPerDumbbell": "kg por halter",
+    "kgTotal": "kg total",
+    "kgTotalLong": "kg no total (barra + anilhas)"
   },
   "prescription": {
     "reps": "{{sets}} × {{min}}–{{max}} reps",
@@ -120,7 +123,8 @@
     "doneEditing": "Concluir edição",
     "skipped": "Não feito",
     "deleteWorkout": "Excluir treino",
-    "firstTimeTip": "Novos hoje: {{exercises}}. Escolha uma carga para a meta de repetições, sobrando 2–3."
+    "firstTimeTip": "Exercícios novos: escolha uma carga para a meta de repetições, sobrando 2–3. Fácil demais? Suba na próxima série.",
+    "startLoad": "Para começar: {{range}} {{unit}}"
   },
   "rest": {
     "title": "Descanso",
@@ -164,7 +168,8 @@
     "history": "Histórico",
     "empty": "Nenhuma série registrada para este exercício ainda.",
     "notFound": "Exercício não encontrado",
-    "oneMore": "Faça mais um treino para ver o gráfico."
+    "oneMore": "Faça mais um treino para ver o gráfico.",
+    "startTip": "Primeira vez: comece pelo menor e ajuste até sobrarem 2–3 repetições."
   },
   "settings": {
     "title": "Ajustes",
@@ -361,5 +366,11 @@
         }
       }
     }
+  },
+  "welcome": {
+    "eyebrow": "Bem-vindo ao Overload",
+    "text": "Siga o treino do dia e anote cada série: o app avisa quando subir a carga. Tudo fica salvo só neste celular.",
+    "progressionLink": "Entenda a progressão",
+    "dismiss": "Entendi"
   }
 }

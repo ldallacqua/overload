@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { ExerciseInfoDialog } from '@/components/exercise-info-dialog'
 import { PrescriptionText } from '@/components/prescription-text'
 import { SetRow } from '@/components/set-row'
+import { StartLoadHint } from '@/components/start-load-hint'
 import { SuggestionText } from '@/components/suggestion-text'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -14,7 +15,7 @@ import { removeSet, saveSet } from '@/db/sessions'
 import { suggestNext } from '@/domain/progression'
 import type { ExercisePrescription, PerformedSet } from '@/domain/types'
 import { useLastPerformance } from '@/hooks/use-data'
-import { exerciseName } from '@/i18n/names'
+import { exerciseName, loadUnit } from '@/i18n/names'
 import { formatSets } from '@/lib/format'
 import { bouncy, spring } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -74,6 +75,7 @@ export function ExerciseLogger({
   }
 
   const name = exerciseName(t, exerciseId)
+  const weightUnit = loadUnit(t, exercise.equipment)
 
   return (
     <Card
@@ -132,7 +134,10 @@ export function ExerciseLogger({
         </CardAction>
       </CardHeader>
       <CardContent className="space-y-3">
-        {/* First time (no history): the session shows the guidance once, at the top. */}
+        {/* First time (no history): a starting load here; the general guidance sits at the top of the session. */}
+        {last === null && exercise.startLoadKg && (
+          <StartLoadHint exerciseId={exerciseId} className="rounded-lg bg-muted/60 p-3" />
+        )}
         {last && (
           <div className="space-y-1 rounded-lg bg-muted/60 p-3">
             <p className="text-muted-foreground">
@@ -149,7 +154,8 @@ export function ExerciseLogger({
             <span className="w-6 @max-[15rem]:hidden" />
             {exercise.kind === 'weighted' && (
               <>
-                <span className="flex-1 text-center">{t('common.kg')}</span>
+                {/* Per dumbbell or the bar's total: otherwise beginners log both dumbbells together. */}
+                <span className="flex-1 text-center">{weightUnit}</span>
                 <span className="invisible">×</span>
               </>
             )}
@@ -168,6 +174,7 @@ export function ExerciseLogger({
               kind={exercise.kind}
               logged={byIndex.get(index)}
               weightKg={plannedWeight(index)}
+              weightUnit={loadUnit(t, exercise.equipment, 'long')}
               onSave={(values) => save(index, values)}
               onRemove={() => removeSet(sessionId, exerciseId, index)}
             />

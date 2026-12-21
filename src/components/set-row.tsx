@@ -20,6 +20,8 @@ interface SetRowProps {
   logged?: SetRecord
   /** Load to pre-fill for a set not logged yet: the plan, which the user can change. */
   weightKg?: number
+  /** How the load is read ("kg per dumbbell", "kg total"), for the weight input's label. */
+  weightUnit?: string
   onSave: (values: PerformedSet) => Promise<void>
   onRemove: () => Promise<void>
 }
@@ -32,7 +34,16 @@ type Field = 'weight' | 'value'
  * never pre-filled: they are a result to enter, and the goal is shown in the column header.
  * Editing a logged set saves on blur. Enter on the last field logs the set.
  */
-export function SetRow({ label, index, kind, logged, weightKg: plannedKg, onSave, onRemove }: SetRowProps) {
+export function SetRow({
+  label,
+  index,
+  kind,
+  logged,
+  weightKg: plannedKg,
+  weightUnit,
+  onSave,
+  onRemove,
+}: SetRowProps) {
   const { t, i18n } = useTranslation()
   const [weightDraft, setWeightDraft] = useState<string | null>(null)
   const [valueDraft, setValueDraft] = useState<string | null>(null)
@@ -150,7 +161,7 @@ export function SetRow({ label, index, kind, logged, weightKg: plannedKg, onSave
             <>
               <Input
                 ref={weightInput}
-                aria-label={`${label}, ${t('session.set')} ${number}: ${t('common.kg')}`}
+                aria-label={`${label}, ${t('session.set')} ${number}: ${weightUnit ?? t('common.kg')}`}
                 aria-invalid={missing === 'weight' || undefined}
                 aria-describedby={missing === 'weight' ? hintId : undefined}
                 className={inputClass}

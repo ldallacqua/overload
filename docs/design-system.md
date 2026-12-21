@@ -65,6 +65,8 @@ Generated shadcn/ui pieces live in `src/components/ui` (never hand-edited). Ours
 | `WorkoutStats`                      | Ring + sets, minutes, volume of a finished workout (Today, workout summary). |
 | `SessionSummary`                    | A finished workout, read-only.                                               |
 | `RestTimer`                         | Floating glass bar: draining ring, time, +15 s, skip.                        |
+| `StartLoadHint`                     | Before a first log: a starting load in its unit ("6–10 kg per dumbbell").    |
+| `WelcomeCard`                       | One-time explanation on Today; collapses away when dismissed.                |
 
 ## Motion ([src/lib/motion.ts](../src/lib/motion.ts))
 
@@ -102,3 +104,15 @@ own chunk after first paint). Use `m.*` components, never `motion.*` (`strict` m
    instead of shrinking (set rows, rest timer, workout header).
 6. Loading shows the page's shape (`Skeleton` + `shimmer animate-shimmer`), never a wrong empty state.
 7. Check every change in Chalk and Iron at 375 × 812, and with 200 % text on the workout screen.
+8. A load always says how to read it: "kg per dumbbell" or "kg total" (`loadUnit` in
+   [src/i18n/names.ts](../src/i18n/names.ts)), never a bare "kg" for free weights.
+
+## App icon and browser colors
+
+- [public/logo.svg](../public/logo.svg) is the source of every icon (`pwa-assets.config.ts` generates them at
+  build): the Iron surface with the emerald glow, a chalk dumbbell whose plates step up in size, and an emerald
+  grip. Keep it full bleed and keep the mark inside the maskable safe zone (a circle of radius 205 around the
+  center of the 512 square). Check the 64 px and maskable outputs after any change.
+- `theme-color` is the page background of the active theme (`#f1efe9` Chalk, `#070e0c` Iron), set before first
+  paint in `index.html` and kept in sync by `ThemeProvider`. The manifest's splash and title bar use Iron, like
+  the icon.

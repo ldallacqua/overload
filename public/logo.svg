@@ -1,10 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#047857"/>
-  <g fill="#ffffff">
-    <rect x="150" y="240" width="212" height="32" rx="8"/>
-    <rect x="100" y="176" width="40" height="160" rx="14"/>
-    <rect x="140" y="204" width="26" height="104" rx="10"/>
-    <rect x="372" y="176" width="40" height="160" rx="14"/>
-    <rect x="346" y="204" width="26" height="104" rx="10"/>
+  <!-- Overload, "Chalk & Iron": a chalk dumbbell whose plates step up in size (progressive overload),
+       an emerald grip, on the dark ink surface with the app's emerald glow. Full bleed; the mark stays
+       inside the maskable safe zone (radius 205 around the center). -->
+  <defs>
+    <radialGradient id="glow" cx="256" cy="150" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3fd99c" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#3fd99c" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#3fd99c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chalk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4e1d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#070e0c"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <!-- Grip -->
+  <rect x="172" y="242" width="168" height="28" rx="14" fill="#3fd99c"/>
+  <g fill="url(#chalk)">
+    <!-- Collars -->
+    <rect x="156" y="226" width="20" height="60" rx="8"/>
+    <rect x="336" y="226" width="20" height="60" rx="8"/>
+    <!-- Inner plates -->
+    <rect x="124" y="190" width="28" height="132" rx="10"/>
+    <rect x="360" y="190" width="28" height="132" rx="10"/>
+    <!-- Outer plates, larger: the load goes up -->
+    <rect x="86" y="160" width="34" height="192" rx="12"/>
+    <rect x="392" y="160" width="34" height="192" rx="12"/>
   </g>
 </svg>

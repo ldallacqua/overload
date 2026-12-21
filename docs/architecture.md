@@ -40,7 +40,8 @@ Arrows point to allowed imports. `domain` has no dependencies, so it is trivial 
 4. **Settings** (language, theme, active program) are small values in `localStorage`
    (`overload.language`, `overload.theme`, `overload.activeProgramId`). So are two device facts used by
    the backup reminder: `overload.lastBackupAt` and `overload.backupNudgeSnoozedAt`
-   ([src/hooks/use-backup.ts](../src/hooks/use-backup.ts)). None of these are in backups.
+   ([src/hooks/use-backup.ts](../src/hooks/use-backup.ts)), and `overload.welcomeDismissedAt` for the one-time
+   welcome on Today ([src/hooks/use-welcome.ts](../src/hooks/use-welcome.ts)). None of these are in backups.
 
 ## Routing
 
