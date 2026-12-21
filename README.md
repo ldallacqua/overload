@@ -17,8 +17,9 @@ and tells you when to increase the load. Data stays on your device. Available in
 - **Rest timer** — a compact bar that starts after each set; vibrates when it ends (where supported).
 - **Progress** — history per exercise with a chart, total workouts, weekly adherence.
 - **Exercise how-to** — short cues on how to perform every exercise safely.
-- **First program** — _Beginner Full Body · 3×/week_ (Mon/Wed/Fri) for people starting from a sedentary
-  lifestyle. More programs can be added as data.
+- **Programs** — _Beginner with dumbbells and bar · 3×/week_ (Mon/Wed/Fri, the default: dumbbells, EZ bar,
+  bench and body weight only) and _Beginner with machines · 3×/week_, both for people starting from a
+  sedentary lifestyle. More programs can be added as data.
 - **Works offline**, installable, keeps the screen awake during a workout.
 - **Private** — no account, no server, no tracking. Export/import a JSON backup anytime.
 - **Light/dark theme**, English and Portuguese (Brazil).

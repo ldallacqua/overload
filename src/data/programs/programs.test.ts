@@ -24,6 +24,19 @@ describe('programs', () => {
     expect(getProgram(DEFAULT_PROGRAM_ID)).toBeDefined()
   })
 
+  // Made for a gym whose machines don't work: it must never prescribe a machine or a cable.
+  it('keep the free-weights program to dumbbells, barbell and body weight', () => {
+    const program = getProgram('beginner-free-weights-3x')
+    expect(program).toBeDefined()
+    for (const workout of program?.workouts ?? []) {
+      for (const item of workout.exercises) {
+        expect(['dumbbell', 'barbell', 'bodyweight'], item.exerciseId).toContain(
+          EXERCISES[item.exerciseId].equipment,
+        )
+      }
+    }
+  })
+
   describe.each(PROGRAMS.map((program) => [program.id, program] as const))('%s', (_, program) => {
     it('has a kebab-case id', () => {
       expect(program.id).toMatch(KEBAB_CASE)

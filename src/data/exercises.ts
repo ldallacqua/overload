@@ -45,6 +45,19 @@ export const EXERCISES = {
     muscles: ['glutes', 'hamstrings'],
     loadIncrementKg: 2,
   },
+  'dumbbell-reverse-lunge': {
+    kind: 'weighted',
+    equipment: 'dumbbell',
+    muscles: ['quads', 'glutes'],
+    loadIncrementKg: 1,
+    unilateral: true,
+  },
+  'dumbbell-sumo-squat': {
+    kind: 'weighted',
+    equipment: 'dumbbell',
+    muscles: ['glutes', 'quads'],
+    loadIncrementKg: 2,
+  },
 
   // Upper body — push
   'machine-chest-press': {
@@ -57,6 +70,12 @@ export const EXERCISES = {
     kind: 'weighted',
     equipment: 'dumbbell',
     muscles: ['chest', 'triceps', 'shoulders'],
+    loadIncrementKg: 1,
+  },
+  'incline-dumbbell-press': {
+    kind: 'weighted',
+    equipment: 'dumbbell',
+    muscles: ['chest', 'shoulders', 'triceps'],
     loadIncrementKg: 1,
   },
   'incline-push-up': {
@@ -82,6 +101,13 @@ export const EXERCISES = {
     muscles: ['triceps'],
     loadIncrementKg: 2.5,
   },
+  // Barbell loads are the total: bar plus plates.
+  'ez-bar-lying-triceps-extension': {
+    kind: 'weighted',
+    equipment: 'barbell',
+    muscles: ['triceps'],
+    loadIncrementKg: 2,
+  },
 
   // Upper body — pull
   'lat-pulldown': {
@@ -103,11 +129,23 @@ export const EXERCISES = {
     loadIncrementKg: 2,
     unilateral: true,
   },
+  'chest-supported-dumbbell-row': {
+    kind: 'weighted',
+    equipment: 'dumbbell',
+    muscles: ['back', 'biceps'],
+    loadIncrementKg: 1,
+  },
   'dumbbell-biceps-curl': {
     kind: 'weighted',
     equipment: 'dumbbell',
     muscles: ['biceps'],
     loadIncrementKg: 1,
+  },
+  'ez-bar-curl': {
+    kind: 'weighted',
+    equipment: 'barbell',
+    muscles: ['biceps'],
+    loadIncrementKg: 2,
   },
 
   // Core

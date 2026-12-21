@@ -2,7 +2,8 @@ import type { ExerciseId } from '@/data/exercises'
 import type { Program } from '@/domain/types'
 
 /**
- * Beginner full-body program for people coming from a sedentary lifestyle.
+ * Beginner full-body program for people coming from a sedentary lifestyle, for gyms with machines.
+ * The default is beginner-free-weights-3x (dumbbells and bar only).
  *
  * - 3 sessions per week: Monday (A), Wednesday (B), Friday (C).
  * - Mostly machines and dumbbells: easier to learn and safer than barbells.

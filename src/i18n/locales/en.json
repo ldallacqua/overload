@@ -296,11 +296,54 @@
     "dead-bug": {
       "name": "Dead bug",
       "cues": "Lie on your back with arms up and knees at 90°. Slowly extend the opposite arm and leg while keeping your lower back pressed to the floor. Reps are per side."
+    },
+    "dumbbell-reverse-lunge": {
+      "name": "Dumbbell reverse lunge",
+      "cues": "Hold a dumbbell in each hand at your sides. Step one foot back and lower until both knees bend to about 90°, then push through the front heel to come back up. Do all reps on one leg, then switch; start light or with no load (0 kg)."
+    },
+    "dumbbell-sumo-squat": {
+      "name": "Dumbbell sumo squat",
+      "cues": "Feet wider than your shoulders, toes turned out, holding one dumbbell by its end between your legs. Sit down between your heels with your chest up and knees following your toes, then stand up squeezing your glutes."
+    },
+    "incline-dumbbell-press": {
+      "name": "Incline dumbbell press",
+      "cues": "Set the bench to about 30°. Start with the dumbbells over your chest, lower them to the sides of your upper chest with elbows at about 45°, then press up. Keep your feet flat and your shoulder blades back."
+    },
+    "chest-supported-dumbbell-row": {
+      "name": "Chest-supported dumbbell row",
+      "cues": "Set the bench to about 30–45° and lie face down with your chest on it, a dumbbell in each hand. Pull the dumbbells toward your hips, squeezing your shoulder blades, then lower slowly. The bench protects your lower back, so just focus on the pull."
+    },
+    "ez-bar-curl": {
+      "name": "EZ-bar curl",
+      "cues": "Stand holding the EZ bar on its angled grips, elbows close to your body. Curl the bar up without swinging, then lower it slowly. Log the total weight: bar plus plates."
+    },
+    "ez-bar-lying-triceps-extension": {
+      "name": "EZ-bar lying triceps extension",
+      "cues": "Lie on a flat bench holding the EZ bar over your chest with straight arms. Bend only your elbows to lower the bar toward your forehead, then straighten your arms. Start light and log the total weight (bar plus plates)."
     }
   },
   "programs": {
+    "beginner-free-weights-3x": {
+      "name": "Beginner with dumbbells and bar · 3×/week",
+      "description": "For people starting from a sedentary lifestyle in a simple gym. Three full-body workouts per week using only dumbbells, an EZ bar, a bench and your body weight, with gradual load increases.",
+      "warmup": "5–8 min of easy cardio (bike, treadmill or elliptical). Then do one light set of the first exercise.",
+      "workouts": {
+        "a": {
+          "name": "Full Body A",
+          "focus": "Legs, chest, back and core"
+        },
+        "b": {
+          "name": "Full Body B",
+          "focus": "Lunges, incline chest, back and arms"
+        },
+        "c": {
+          "name": "Full Body C",
+          "focus": "Hamstrings, glutes, arms and core"
+        }
+      }
+    },
     "beginner-full-body-3x": {
-      "name": "Beginner Full Body · 3×/week",
+      "name": "Beginner with machines · 3×/week",
       "description": "For people starting from a sedentary lifestyle. Three full-body workouts per week, mostly on machines and dumbbells, with gradual load increases.",
       "warmup": "5–8 min of easy cardio (bike or brisk walk). Then do one light set of the first exercise.",
       "workouts": {

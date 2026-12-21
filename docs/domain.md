@@ -4,22 +4,41 @@ This is the vocabulary used everywhere in the code (`src/domain/types.ts`).
 
 ## Concepts
 
-| Term              | Meaning                                                                           | Where                          |
-| ----------------- | --------------------------------------------------------------------------------- | ------------------------------ |
-| **Exercise**      | A movement (e.g. leg press). Has a kind, equipment, muscles and a load increment. | `src/data/exercises.ts`        |
-| **Exercise kind** | `weighted` (kg × reps), `bodyweight` (reps), `timed` (seconds).                   | `ExerciseKind`                 |
-| **Prescription**  | What to do for one exercise in a workout: sets, target range, rest.               | `ExercisePrescription`         |
-| **Workout**       | An ordered list of prescriptions (e.g. "Full Body A").                            | `Workout`                      |
-| **Program**       | A set of workouts plus a weekly schedule (weekday → workout).                     | `Program`, `src/data/programs` |
-| **Session**       | One performed workout: start/finish time, status.                                 | `SessionRecord` (database)     |
-| **Set**           | One performed set inside a session: load, reps or seconds.                        | `SetRecord` (database)         |
+| Term              | Meaning                                                                              | Where                          |
+| ----------------- | ------------------------------------------------------------------------------------ | ------------------------------ |
+| **Exercise**      | A movement (e.g. goblet squat). Has a kind, equipment, muscles and a load increment. | `src/data/exercises.ts`        |
+| **Exercise kind** | `weighted` (kg × reps), `bodyweight` (reps), `timed` (seconds).                      | `ExerciseKind`                 |
+| **Prescription**  | What to do for one exercise in a workout: sets, target range, rest.                  | `ExercisePrescription`         |
+| **Workout**       | An ordered list of prescriptions (e.g. "Full Body A").                               | `Workout`                      |
+| **Program**       | A set of workouts plus a weekly schedule (weekday → workout).                        | `Program`, `src/data/programs` |
+| **Session**       | One performed workout: start/finish time, status.                                    | `SessionRecord` (database)     |
+| **Set**           | One performed set inside a session: load, reps or seconds.                           | `SetRecord` (database)         |
 
 Units: loads are stored in **kg**. For dumbbell exercises the load is **per dumbbell**. Weekdays follow
 `Date#getDay()` (0 = Sunday); training weeks start on Monday.
 
-## The first program: Beginner Full Body · 3×/week
+## The default program: Beginner with dumbbells and bar · 3×/week
 
-For someone coming from a sedentary lifestyle. Defined in
+For someone coming from a sedentary lifestyle who trains in a simple gym (the first user's condo gym, whose
+machines don't work reliably). It uses **only dumbbells, an EZ bar, a bench and body weight**: no machine,
+no cable, no rack. A test keeps it that way. Defined in
+[`src/data/programs/beginner-free-weights-3x.ts`](../src/data/programs/beginner-free-weights-3x.ts).
+
+| Day       | Workout     | Exercises                                                                                                                    |
+| --------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Monday    | Full Body A | Goblet squat, DB bench press, chest-supported DB row, DB Romanian deadlift, seated DB shoulder press, plank                  |
+| Wednesday | Full Body B | DB reverse lunge, incline DB press, one-arm DB row, DB lateral raise, EZ-bar curl, dead bug                                  |
+| Friday    | Full Body C | DB Romanian deadlift, incline push-up, chest-supported DB row, DB sumo squat, DB curl, EZ-bar lying triceps ext., side plank |
+
+- **Dumbbells for the big lifts** — no rack or spotter needed, and each side works on its own. The EZ bar is
+  used for arms, where a light bar is safe without a rack.
+- The sumo squat replaces the glute bridge (the user asked to swap it).
+- Barbell loads are logged as the **total** weight (bar plus plates); dumbbell loads per dumbbell.
+
+## The machine program: Beginner with machines · 3×/week
+
+The first program, for gyms with working machines. Still offered in Settings, and kept because logged
+sessions reference its workouts. Defined in
 [`src/data/programs/beginner-full-body-3x.ts`](../src/data/programs/beginner-full-body-3x.ts).
 
 | Day       | Workout     | Exercises                                                                                                  |
@@ -28,10 +47,11 @@ For someone coming from a sedentary lifestyle. Defined in
 | Wednesday | Full Body B | Goblet squat, seated cable row, DB bench press, leg extension, DB lateral raise, dead bug                  |
 | Friday    | Full Body C | DB Romanian deadlift, incline push-up, one-arm DB row, glute bridge, DB curl, triceps pushdown, side plank |
 
-Design choices:
+Design choices (both programs):
 
 - **Full body, 3×/week** — each muscle trained 3×/week with low per-session volume: the best fit for beginners.
-- **Machines and dumbbells first** — easier to learn and safer than barbells for a deconditioned person.
+- **Dumbbells (and machines, when they work) before barbells** — easier to learn and safer for a
+  deconditioned person.
 - **Moderate rep ranges (10–15) with 2–3 reps in reserve** — builds work capacity and technique without
   training to failure.
 - **2–3 sets per exercise, 45–60 min per session** including the warm-up.

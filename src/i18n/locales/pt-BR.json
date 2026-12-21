@@ -296,11 +296,54 @@
     "dead-bug": {
       "name": "Dead bug",
       "cues": "Deitado de costas, braços para cima e joelhos a 90°. Estenda devagar o braço e a perna opostos mantendo a lombar colada no chão. As repetições são por lado."
+    },
+    "dumbbell-reverse-lunge": {
+      "name": "Afundo reverso com halteres",
+      "cues": "Um halter em cada mão, ao lado do corpo. Dê um passo para trás e desça até os dois joelhos dobrarem a uns 90°, depois empurre com o calcanhar da frente para voltar. Faça todas as repetições de uma perna e troque; comece leve ou sem carga (0 kg)."
+    },
+    "dumbbell-sumo-squat": {
+      "name": "Agachamento sumô com halter",
+      "cues": "Pés mais afastados que os ombros e pontas viradas para fora, um halter seguro pela ponta entre as pernas. Desça entre os calcanhares com o peito aberto e os joelhos na direção dos pés, depois suba contraindo os glúteos."
+    },
+    "incline-dumbbell-press": {
+      "name": "Supino inclinado com halteres",
+      "cues": "Banco a uns 30°. Comece com os halteres sobre o peito, desça até a lateral da parte de cima do peito com os cotovelos a uns 45° e empurre para cima. Pés no chão e escápulas para trás."
+    },
+    "chest-supported-dumbbell-row": {
+      "name": "Remada com halteres apoiada no banco",
+      "cues": "Incline o banco a uns 30–45° e deite de bruços com o peito apoiado, um halter em cada mão. Puxe os halteres em direção ao quadril, aproximando as escápulas, e desça devagar. O banco protege a lombar: foque só em puxar."
+    },
+    "ez-bar-curl": {
+      "name": "Rosca direta com barra W",
+      "cues": "Em pé, segure a barra W nas partes inclinadas, cotovelos junto ao corpo. Suba a barra sem balançar o tronco e desça devagar. Registre o peso total: barra + anilhas."
+    },
+    "ez-bar-lying-triceps-extension": {
+      "name": "Tríceps testa com barra W",
+      "cues": "Deitado no banco reto, segure a barra W sobre o peito com os braços estendidos. Dobre só os cotovelos, levando a barra em direção à testa, e estenda de volta. Comece leve e registre o peso total (barra + anilhas)."
     }
   },
   "programs": {
+    "beginner-free-weights-3x": {
+      "name": "Iniciante com halteres e barra · 3×/semana",
+      "description": "Para quem está saindo do sedentarismo e treina numa academia simples. Três treinos de corpo inteiro por semana só com halteres, barra W, banco e o peso do corpo, com aumento gradual de carga.",
+      "warmup": "5–8 min de cardio leve (bicicleta, esteira ou elíptico). Depois, faça uma série leve do primeiro exercício.",
+      "workouts": {
+        "a": {
+          "name": "Corpo Inteiro A",
+          "focus": "Pernas, peito, costas e core"
+        },
+        "b": {
+          "name": "Corpo Inteiro B",
+          "focus": "Afundo, peito inclinado, costas e braços"
+        },
+        "c": {
+          "name": "Corpo Inteiro C",
+          "focus": "Posterior, glúteos, braços e core"
+        }
+      }
+    },
     "beginner-full-body-3x": {
-      "name": "Iniciante Corpo Inteiro · 3×/semana",
+      "name": "Iniciante com máquinas · 3×/semana",
       "description": "Para quem está saindo do sedentarismo. Três treinos de corpo inteiro por semana, principalmente em máquinas e halteres, com aumento gradual de carga.",
       "warmup": "5–8 min de cardio leve (bicicleta ou caminhada rápida). Depois, faça uma série leve do primeiro exercício.",
       "workouts": {
